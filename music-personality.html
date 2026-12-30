@@ -1,0 +1,2059 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>
+/* 首屏前读取全站主题，避免从首页进入分页时闪回默认色 */
+(function () {
+  try {
+    var m = localStorage.getItem('technotes-theme');
+    if (m !== 'dark' && m !== 'light' && m !== 'auto') m = 'auto';
+    var r = document.documentElement;
+    if (m === 'auto') r.removeAttribute('data-theme');
+    else r.setAttribute('data-theme', m);
+    var light = m === 'light' || (m === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+    r.classList.toggle('is-light', !!light);
+  } catch (e) {}
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>镜子与工具：音乐如何映照、又如何调节我们</title>
+<meta name="description" content="音乐偏好与人格有统计关联，却不是个体层面的必然。五道断层拆开推断链，把解释轴从“谁在听”换成“为什么听”，配一台可以亲手调的声音合成实验台，再看音乐疗愈的机制、临床证据与使用边界。">
+<meta property="og:site_name" content="LIGHTBOX">
+<meta property="og:title" content="镜子与工具：音乐如何映照、又如何调节我们">
+<meta property="og:description" content="歌单读不出性格，但音乐真的能调节你。从大五人格与音乐偏好的效应量出发，落到功能、情境、身份、时间与测量五道断层，再进入声音合成实验台与临床证据分层。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://miyoungliu.github.io/lightbox/music-personality.html">
+<link rel="canonical" href="https://miyoungliu.github.io/lightbox/music-personality.html">
+<meta name="twitter:card" content="summary">
+<link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBzaGFwZS1yZW5kZXJpbmc9Imdlb21ldHJpY1ByZWNpc2lvbiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBlMTQyMCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQuMDAwIDQuMDAwKSBzY2FsZSgxLjAwMDAwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTNhN2UwIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgMy41djE3Ii8+PHBhdGggZD0iTTkuMiA3LjJjLTIuNCAxLjQtMi40IDMuNiAwIDVzMi40IDMuNiAwIDUiLz48cGF0aCBkPSJNMTQuOCA3LjJjMi40IDEuNCAyLjQgMy42IDAgNXMtMi40IDMuNiAwIDUiLz48L2c+PC9zdmc+">
+<style>
+/* ============================================================
+   镜子与工具 · MUSIC & MIND
+   单文件 · 零外部依赖 · 可离线打开
+   深海军蓝舞台 + 暖纸内页；钴蓝 / 珊瑚 / 琥珀 / 薄荷四色。
+   ============================================================ */
+:root{
+  --bg:#0b1022; --bg-2:#0f1530; --surface:#141b36; --surface-2:#111730;
+  --ink:#f5f2ea; --ink-2:#bdc5dc; --ink-3:#8f99b6;
+  --cobalt:#93a6ff; --coral:#ff8670; --amber:#ffc56a; --mint:#6bd8b8;
+  --cobalt-soft:rgba(147,166,255,.16); --coral-soft:rgba(255,134,112,.16);
+  --line:rgba(190,205,255,.14); --line-2:rgba(190,205,255,.30);
+  --nav:#8f99b6; --nav-on:#f5f2ea;
+  --serif:"Songti SC","STSong","SimSun","Noto Serif SC",Georgia,serif;
+  --display:"Source Han Sans SC","Source Han Sans CN","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --sans:"Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono","Cascadia Mono","SF Mono",Consolas,monospace;
+  --measure:852px; --wide:1132px; --max:1132px;
+  --night:#0b1022; --night-2:#101838; --night-card:#131c3d;
+  --n-ink:#f6f3ea; --n-ink-2:#b9c2dc; --n-ink-3:#8590af;
+  --n-line:rgba(190,205,255,.16); --n-line-2:rgba(190,205,255,.3);
+  --n-cobalt:#8fa2ff; --n-coral:#ff7c60; --n-amber:#ffc266; --n-mint:#6bd8b8;
+}
+html[data-theme="light"], html.is-light{
+  --bg:#faf7f1; --bg-2:#f3eee4; --surface:#ffffff; --surface-2:#f6f1e7;
+  --ink:#141725; --ink-2:#3e4459; --ink-3:#5f667d;
+  --cobalt:#2a45d8; --coral:#c93a22; --amber:#8f5a0c; --mint:#0b6b56;
+  --cobalt-soft:rgba(42,69,216,.10); --coral-soft:rgba(201,58,34,.10);
+  --line:#e7e1d6; --line-2:#cfc7b8;
+  --nav:#5f667d; --nav-on:#141725;
+}
+@media (prefers-color-scheme: light){
+  html:not([data-theme]):not(.is-light){
+    --bg:#faf7f1; --bg-2:#f3eee4; --surface:#ffffff; --surface-2:#f6f1e7;
+    --ink:#141725; --ink-2:#3e4459; --ink-3:#5f667d;
+    --cobalt:#2a45d8; --coral:#c93a22; --amber:#8f5a0c; --mint:#0b6b56;
+    --cobalt-soft:rgba(42,69,216,.10); --coral-soft:rgba(201,58,34,.10);
+    --line:#e7e1d6; --line-2:#cfc7b8;
+    --nav:#5f667d; --nav-on:#141725;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink-2);font-family:var(--sans);font-size:17px;line-height:1.88;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--coral);color:#fff}
+a{color:var(--cobalt);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:4px}
+h1,h2,h3{color:var(--ink);font-family:var(--display);margin:0}
+p{margin:0}
+i,em{font-style:italic}
+strong{color:var(--ink);font-weight:700}
+
+/* ---------- 顶栏 ---------- */
+.topbar{position:sticky;top:0;z-index:80;height:60px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1132px;margin:0 auto;height:100%;padding:0 20px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:.02em;white-space:nowrap}
+.brand:hover{text-decoration:none}
+.brand-mark{width:22px;height:22px;display:block}
+.brand small{font-family:var(--mono);font-size:10px;font-weight:500;color:var(--ink-3);letter-spacing:.12em;margin-left:2px}
+.nav{display:flex;align-items:center;gap:2px;margin-left:auto;flex-wrap:nowrap}
+.nav a{color:var(--nav);font-size:13.5px;padding:6px 10px;border-radius:8px;white-space:nowrap;transition:color .18s,background .18s}
+.nav a:hover{color:var(--nav-on);text-decoration:none;background:var(--bg-2)}
+.nav a.on{color:var(--nav-on);font-weight:700;background:var(--cobalt-soft)}
+.nav a.lab-link{color:var(--coral);font-weight:700}
+.theme-btn{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--ink-2);display:grid;place-items:center;cursor:pointer;transition:transform .18s,border-color .18s,color .18s}
+.theme-btn:hover{color:var(--ink);border-color:var(--ink-3);transform:rotate(-14deg)}
+.theme-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:940px){
+  .nav{display:none}
+  .theme-btn{margin-left:auto}
+}
+
+/* ---------- 布局骨架 ---------- */
+.wrap{max-width:1132px;margin:0 auto;padding:0}
+main{display:block}
+.paper{max-width:1132px;margin:0 auto;padding:0}
+.paper>*{max-width:852px;margin-left:auto;margin-right:auto}
+.paper>.wide{max-width:1132px}
+.paper>.refs{max-width:1132px}
+.paper>h2{margin-top:96px;margin-bottom:20px}
+.paper>p{margin-bottom:22px}
+.paper>p.lead{font-size:21px;line-height:1.75;color:var(--ink);font-weight:500;margin-bottom:28px}
+.paper h3{font-size:21px;line-height:1.45;margin:42px 0 12px;font-weight:700;letter-spacing:-.005em}
+@media (max-width:1172px){
+  .wrap{padding-left:20px;padding-right:20px}
+  .paper{padding-left:20px;padding-right:20px}
+}
+@media (max-width:600px){
+  .wrap,.paper,.topbar-in{padding-left:16px;padding-right:16px}
+  body{font-size:16px}
+  .paper>p.lead{font-size:19px}
+  .paper>h2{margin-top:68px}
+}
+
+/* ---------- 首屏舞台 ---------- */
+.hero-band{position:relative;overflow:hidden;background:var(--night);color:var(--n-ink);min-height:min(680px,86vh);display:flex;align-items:center}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--night) 0%,rgba(11,16,34,.93) 30%,rgba(11,16,34,.66) 52%,rgba(11,16,34,.12) 78%,rgba(11,16,34,0) 100%);pointer-events:none}
+.hero-in{position:relative;z-index:2;width:100%;max-width:1132px;margin:0 auto;padding:64px 20px 70px;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:32px;align-items:center}
+.hero-copy h1{font-family:var(--display);font-weight:800;font-size:clamp(50px,8.4vw,104px);line-height:1.04;letter-spacing:-.025em;color:#f8f5ee;margin:0 0 22px;text-wrap:balance}
+.hero-copy h1 .cool{color:#a9bdff}
+.hero-copy h1 .warm{color:#ff8a6e}
+.hero-copy h1 .and{display:inline;font-family:var(--serif);font-weight:400;font-size:.42em;line-height:1;letter-spacing:0;color:#ffc266;margin:0 .06em;vertical-align:.12em}
+.hero-sub{font-family:var(--serif);font-size:clamp(20px,2.5vw,29px);line-height:1.55;color:#f3e9d8;margin:0 0 18px;max-width:560px;font-weight:400}
+.hero-thesis{font-size:16.5px;line-height:1.85;color:#c3cbe3;max-width:520px;margin:0 0 30px}
+.hero-thesis b{color:#f6f3ea;font-weight:600}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 22px;border-radius:999px;font-size:15px;font-weight:700;font-family:var(--sans);letter-spacing:.01em;transition:transform .18s,background .18s,color .18s,border-color .18s}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn-coral{background:#ff7c60;color:#171018}
+.btn-coral:hover{background:#ff927a}
+.btn-ghost{border:1px solid rgba(246,243,234,.32);color:#f3efe6}
+.btn-ghost:hover{border-color:#f6f3ea;background:rgba(246,243,234,.08)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:#8590af;letter-spacing:.02em}
+.hero-meta span{display:inline-flex;align-items:center;gap:7px}
+.hero-meta i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#ffc266;font-style:normal}
+.hero-side{align-self:end;justify-self:end;display:grid;gap:12px;padding:0 0 4px;text-align:right;z-index:2}
+.hero-side .hs{display:flex;align-items:baseline;justify-content:flex-end;gap:8px;font-size:12.5px;color:#8f99b6}
+.hero-side .hs b{font-family:var(--display);font-size:17px;color:#f6f3ea;font-weight:800}
+.hero-side .hs em{font-family:var(--mono);font-style:normal;font-size:10.5px;color:#ffc266;letter-spacing:.1em}
+@media (max-width:860px){
+  .hero-band{min-height:0}
+  .hero-in{grid-template-columns:1fr;padding:52px 20px 46px}
+  .hero-band::after{background:linear-gradient(180deg,rgba(11,16,34,.86) 0%,rgba(11,16,34,.72) 55%,rgba(11,16,34,.9) 100%)}
+  .hero-side{display:none}
+  .hero-copy h1{font-size:clamp(48px,15.5vw,76px)}
+}
+
+/* ---------- 小结（结论先行） ---------- */
+.verdict{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:66px 0 70px;scroll-margin-top:62px}
+.verdict-lead{display:grid;grid-template-columns:1.15fr .85fr;gap:38px;align-items:end;margin-bottom:40px}
+.verdict-lead h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,3.9vw,44px);line-height:1.24;letter-spacing:-.018em;color:var(--ink)}
+.verdict-lead h2 .vc{color:var(--cobalt)}
+.verdict-lead h2 .vw{color:var(--coral)}
+.verdict-aside p{font-size:15.5px;line-height:1.85;color:var(--ink-2);margin-bottom:12px}
+.verdict-aside p:last-child{margin-bottom:0}
+.verdict-points{border-top:1px solid var(--line-2)}
+.vpoint{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1.15fr);gap:12px 20px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}
+.vpoint .vp-n{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--coral);font-weight:700}
+.vpoint h3{font-family:var(--display);font-size:clamp(20px,2.2vw,25px);line-height:1.35;margin:0;font-weight:800;letter-spacing:-.01em}
+.vpoint p{font-size:15.5px;line-height:1.8;color:var(--ink-2);margin:0}
+.vpoint p b{color:var(--ink);font-weight:700}
+@media (max-width:780px){
+  .verdict-lead{grid-template-columns:1fr;gap:18px;align-items:start}
+  .vpoint{grid-template-columns:40px 1fr;gap:6px 10px}
+  .vpoint p{grid-column:2}
+}
+
+/* ---------- 章节标题 ---------- */
+.sec-head{border-top:2px solid var(--ink);padding-top:16px;margin-bottom:26px}
+.sec-head .sec-k{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.sec-head .sec-n{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--coral);font-weight:700}
+.sec-head h2{font-family:var(--display);font-weight:800;font-size:clamp(28px,3.7vw,44px);line-height:1.22;letter-spacing:-.018em;color:var(--ink);text-wrap:balance}
+.sec-head .sec-dek{font-size:15px;color:var(--ink-3);margin-top:8px;line-height:1.7}
+
+/* ---------- 推断链条 ---------- */
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:28px auto 34px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+.chain .ch{position:relative;padding:20px 18px 20px 22px;border-right:1px solid var(--line)}
+.chain .ch:last-child{border-right:0}
+.chain .ch small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ink-3);margin-bottom:6px}
+.chain .ch b{display:block;font-family:var(--display);font-size:17px;font-weight:800;color:var(--ink);line-height:1.4;margin-bottom:4px}
+.chain .ch span{font-size:13px;line-height:1.65;color:var(--ink-3);display:block}
+.chain .ch::after{content:"";position:absolute;right:-5px;top:50%;width:9px;height:9px;border-top:1.5px solid var(--line-2);border-right:1.5px solid var(--line-2);transform:translateY(-50%) rotate(45deg);background:var(--surface);z-index:2}
+.chain .ch:last-child::after{display:none}
+.chain .ch.hot{background:var(--cobalt-soft)}
+@media (max-width:780px){
+  .chain{grid-template-columns:1fr 1fr}
+  .chain .ch:nth-child(2){border-right:0}
+  .chain .ch:nth-child(1),.chain .ch:nth-child(2){border-bottom:1px solid var(--line)}
+  .chain .ch::after{display:none}
+}
+
+/* ---------- 断层图 ---------- */
+.fault-fig{margin:26px auto 30px;padding:0}
+.faultchart{width:100%;height:auto;display:block;overflow:visible}
+.fc-base{stroke:var(--line);stroke-width:1.5}
+.fc-step{fill:none;stroke:var(--cobalt);stroke-width:2.4;stroke-linejoin:round}
+.fc-dots circle{fill:var(--coral)}
+.fc-labs text{font-family:var(--sans);font-size:13px;font-weight:700;fill:var(--ink-2);letter-spacing:.04em}
+.fault-fig figcaption{font-size:13px;color:var(--ink-3);margin-top:8px;line-height:1.6}
+.faults{display:grid;gap:0;margin-top:8px}
+.fault{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 18px;padding:24px 0;border-top:1px solid var(--line)}
+.fault:last-child{border-bottom:1px solid var(--line)}
+.fault .f-n{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--cobalt);letter-spacing:.06em;padding-top:4px}
+.fault h3{font-family:var(--display);font-size:22px;font-weight:800;line-height:1.35;margin:0 0 8px;letter-spacing:-.008em}
+.fault p{font-size:16px;line-height:1.85;margin:0 0 8px}
+.fault p:last-child{margin-bottom:0}
+.fault .tag{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.04em;color:var(--coral);border:1px solid var(--line);border-radius:6px;padding:1px 8px;margin-left:8px;vertical-align:3px;white-space:nowrap;line-height:1.5}
+@media (max-width:600px){
+  .fault{grid-template-columns:1fr;gap:4px}
+}
+
+/* ---------- 证据数字带 ---------- */
+.rfigure{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;margin:30px auto 34px;padding:26px 28px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
+.rchart{width:100%;height:auto;display:block}
+.rc-axis{stroke:var(--line-2);stroke-width:1.5}
+.rc-low{fill:var(--cobalt-soft);stroke:none}
+.rc-high{fill:var(--coral-soft);stroke:none}
+.rc-over{fill:color-mix(in srgb,var(--ink) 11%,transparent);stroke:none}
+.rc-stroke-low{fill:none;stroke:var(--cobalt);stroke-width:2.4}
+.rc-stroke-high{fill:none;stroke:var(--coral);stroke-width:2.4}
+.rc-mean{stroke:var(--ink-3);stroke-width:1.2;stroke-dasharray:4 4;opacity:.6}
+.rfig-txt .rlegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink-2);margin-bottom:18px}
+.rfig-txt .rlegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.rfig-txt .rlegend .lo i{background:var(--cobalt)}
+.rfig-txt .rlegend .hi i{background:var(--coral)}
+.rfig-txt .rlegend .ov i{background:color-mix(in srgb,var(--ink) 22%,transparent)}
+.rstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.rstat b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(26px,3.2vw,38px);line-height:1.05;color:var(--ink);letter-spacing:-.02em}
+.rstat:nth-child(1) b{color:var(--cobalt)}
+.rstat:nth-child(2) b{color:var(--coral)}
+.rstat span{display:block;font-size:12px;color:var(--ink-3);line-height:1.5;margin-top:5px}
+.rfig-txt p{font-size:14.5px;line-height:1.8;margin:0}
+@media (max-width:760px){
+  .rfigure{grid-template-columns:1fr;padding:20px 18px;gap:22px}
+}
+
+/* ---------- 轴对比 ---------- */
+.axis-compare{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:28px auto 34px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+.axis-compare .ax{padding:24px 24px 22px}
+.axis-compare .ax:first-child{border-right:1px solid var(--line)}
+.axis-compare .ax small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ink-3);margin-bottom:8px}
+.axis-compare .ax h3{font-family:var(--display);font-size:21px;font-weight:800;margin:0 0 8px;line-height:1.35}
+.axis-compare .ax.old h3{color:var(--ink-3)}
+.axis-compare .ax.new{background:var(--cobalt-soft)}
+.axis-compare .ax.new h3{color:var(--cobalt)}
+.axis-compare .ax p{font-size:14.5px;line-height:1.8;margin:0;color:var(--ink-2)}
+@media (max-width:680px){
+  .axis-compare{grid-template-columns:1fr}
+  .axis-compare .ax:first-child{border-right:0;border-bottom:1px solid var(--line)}
+}
+
+/* ---------- 色彩间奏（意识流） ---------- */
+.interlude{margin:84px auto 0;border-radius:26px;position:relative;overflow:hidden;isolation:isolate}
+.interlude .il-in{position:relative;z-index:2;padding:58px 54px 56px;max-width:640px}
+.interlude .il-art{position:absolute;right:0;top:0;height:100%;width:52%;z-index:1;pointer-events:none}
+.interlude .il-art svg{width:100%;height:100%;display:block}
+.interlude .il-tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.16em;margin-bottom:18px;opacity:.8}
+.interlude .il-text{font-family:var(--serif);font-size:clamp(20px,2.3vw,26px);line-height:1.95;letter-spacing:.02em;margin:0;font-weight:400}
+.interlude .il-text b{font-weight:700}
+.il-navy{background:var(--night);color:#f3e9d8;border:1px solid var(--n-line)}
+.il-navy .il-tag{color:#ffc266}
+.il-navy .il-text b{color:#ff9078}
+.il-coral{background:#ff7c60;color:#1c1220}
+.il-coral .il-tag{color:rgba(28,18,32,.72)}
+.il-coral .il-text b{color:#fffaf2}
+.il-cobalt{background:#2740d6;color:#eff1ff}
+.il-cobalt .il-tag{color:#ffd27a}
+.il-cobalt .il-text b{color:#ffd27a}
+@media (max-width:860px){
+  .interlude{margin-top:64px;border-radius:20px}
+  .interlude .il-in{padding:38px 26px 40px;max-width:none}
+  .interlude .il-art{width:100%;opacity:.28;height:100%}
+  .interlude .il-text{font-size:20px}
+}
+
+/* ---------- 声音合成实验台 ---------- */
+.lab{margin:34px auto 38px;background:var(--night);color:var(--n-ink);border-radius:26px;border:1px solid var(--n-line);overflow:hidden;position:relative}
+.lab::before{content:"";position:absolute;inset:0;background:radial-gradient(720px 380px at 18% 12%,rgba(143,162,255,.16),transparent 62%),radial-gradient(620px 340px at 88% 88%,rgba(255,124,96,.13),transparent 60%);pointer-events:none}
+.lab>*{position:relative;z-index:1}
+.lab-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 28px 16px;flex-wrap:wrap}
+.lab-head h3{font-family:var(--display);font-size:clamp(22px,2.6vw,30px);font-weight:800;margin:0;color:var(--n-ink);letter-spacing:-.012em;line-height:1.25}
+.lab-head p{font-size:13.5px;line-height:1.65;color:var(--n-ink-3);margin:6px 0 0;max-width:560px}
+.lab-badge{flex:none;display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--n-mint);border:1px solid rgba(107,216,184,.35);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.lab-badge i{width:6px;height:6px;border-radius:50%;background:var(--n-mint);display:inline-block}
+.lab-badge.live i{animation:blink 1.1s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.lab-body{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:22px;padding:6px 28px 28px}
+.lab-stage{position:relative;border-radius:20px;overflow:hidden;background:#070b1a;border:1px solid var(--n-line);min-height:390px;display:flex;flex-direction:column}
+.lab-stage canvas{flex:1;width:100%;height:100%;display:block;min-height:300px}
+.lab-hud{position:absolute;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.lab-hud .hud-chord{font-family:var(--display);font-weight:800;font-size:24px;color:var(--n-ink);letter-spacing:.01em;line-height:1.2}
+.lab-hud .hud-key{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--n-ink-3);font-weight:400;margin-bottom:2px}
+.lab-hud .hud-bpm{font-family:var(--mono);font-size:12px;color:var(--n-amber);letter-spacing:.05em;text-align:right;line-height:1.6}
+.lab-stage-bar{position:absolute;left:18px;right:18px;bottom:16px;display:flex;align-items:center;gap:14px;pointer-events:none}
+.lab-play{pointer-events:auto;flex:none;width:62px;height:62px;border-radius:50%;border:0;background:#ff7c60;color:#171018;display:grid;place-items:center;cursor:pointer;transition:transform .18s,background .18s}
+.lab-play:hover{background:#ff927a;transform:scale(1.05)}
+.lab-play:active{transform:scale(.96)}
+.lab-play svg{width:24px;height:24px;fill:currentColor;stroke:none}
+.lab-play .ic-pause{display:none}
+.lab-play.playing .ic-play{display:none}
+.lab-play.playing .ic-pause{display:block}
+.lab-hint{font-size:12.5px;line-height:1.6;color:var(--n-ink-2);background:rgba(7,11,26,.72);padding:8px 12px;border-radius:10px;border:1px solid var(--n-line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.lab-hint b{color:var(--n-ink);font-weight:700}
+
+.lab-ctl{display:flex;flex-direction:column;gap:16px;min-width:0}
+.lab-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.preset{appearance:none;border:1px solid var(--n-line-2);background:rgba(246,243,234,.04);color:var(--n-ink);border-radius:12px;padding:10px 6px 9px;cursor:pointer;font-family:var(--sans);font-size:13px;font-weight:700;line-height:1.3;display:flex;flex-direction:column;align-items:center;gap:3px;transition:background .18s,border-color .18s,transform .18s}
+.preset small{font-family:var(--mono);font-size:9.5px;font-weight:400;letter-spacing:.04em;color:var(--n-ink-3)}
+.preset:hover{border-color:var(--n-ink-2);transform:translateY(-1px)}
+.preset[aria-pressed="true"]{border-color:transparent;background:var(--n-cobalt);color:#0a0f22}
+.preset[aria-pressed="true"] small{color:rgba(10,15,34,.72)}
+.preset[data-p="lift"][aria-pressed="true"]{background:var(--n-amber)}
+.preset[data-p="vent"][aria-pressed="true"]{background:var(--n-coral);color:#1b0d12}
+.preset[data-p="vent"][aria-pressed="true"] small{color:rgba(27,13,18,.72)}
+.preset[data-p="hold"][aria-pressed="true"]{background:var(--n-mint);color:#082019}
+.preset[data-p="hold"][aria-pressed="true"] small{color:rgba(8,32,25,.72)}
+
+.lab-row{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.lab-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.lab-field.full{grid-column:1 / -1}
+.lab-field .lf-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.lab-field label{font-size:12.5px;color:var(--n-ink-2);font-weight:600;letter-spacing:.01em}
+.lab-field output{font-family:var(--mono);font-size:11.5px;color:var(--n-amber);letter-spacing:.02em}
+.lab-field select{appearance:none;-webkit-appearance:none;width:100%;background:#111a3c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238590af' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--n-ink);border:1px solid var(--n-line-2);border-radius:10px;padding:9px 32px 9px 12px;font-family:var(--sans);font-size:13.5px;font-weight:600;cursor:pointer;line-height:1.4}
+.lab-field select:focus-visible{outline:2px solid var(--n-coral);outline-offset:2px}
+.lab-field input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer;margin:0;--p:50%;--c:var(--n-cobalt)}
+.lab-field input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:linear-gradient(to right,var(--c) 0 var(--p),rgba(190,205,255,.22) var(--p) 100%)}
+.lab-field input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:linear-gradient(to right,var(--c) 0 var(--p),rgba(190,205,255,.22) var(--p) 100%)}
+.lab-field input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;background:var(--n-ink);border:3px solid var(--c);margin-top:-6px;transition:transform .15s}
+.lab-field input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--n-ink);border:3px solid var(--c);transition:transform .15s}
+.lab-field input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.15)}
+.lab-field input[type=range]:focus-visible{outline:2px solid var(--n-coral);outline-offset:4px;border-radius:6px}
+.lab-field input[type=range][data-c="coral"]{--c:var(--n-coral)}
+.lab-field input[type=range][data-c="amber"]{--c:var(--n-amber)}
+.lab-field input[type=range][data-c="mint"]{--c:var(--n-mint)}
+.lab-toggles{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px;padding-top:14px;border-top:1px solid var(--n-line)}
+.tgl{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:10px;border:1px solid var(--n-line-2);background:rgba(246,243,234,.04);color:var(--n-ink-2);font-size:12.5px;font-weight:600;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.tgl:hover{border-color:var(--n-ink-2)}
+.tgl input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.tgl .dot{width:8px;height:8px;border-radius:50%;background:var(--n-ink-3);display:inline-block;transition:background .18s,box-shadow .18s}
+.tgl:has(input:checked){color:var(--n-ink);border-color:var(--n-ink-2);background:rgba(246,243,234,.09)}
+.tgl:has(input:checked) .dot{background:var(--n-mint);box-shadow:0 0 0 3px rgba(107,216,184,.2)}
+.tgl:has(input:focus-visible){outline:2px solid var(--n-coral);outline-offset:2px}
+.lab-note{font-size:12px;line-height:1.65;color:var(--n-ink-3);padding:12px 28px 20px;border-top:1px solid var(--n-line);margin:0}
+.lab-note b{color:var(--n-ink-2);font-weight:600}
+@media (max-width:900px){
+  .lab-body{grid-template-columns:1fr;padding:4px 20px 22px;gap:18px}
+  .lab-head{padding:22px 20px 14px}
+  .lab-stage{min-height:330px}
+  .lab-note{padding:12px 20px 18px}
+}
+@media (max-width:480px){
+  .lab-presets{grid-template-columns:repeat(2,1fr)}
+  .lab-row{grid-template-columns:1fr}
+  .lab-play{width:54px;height:54px}
+}
+
+/* ---------- 机制列表 ---------- */
+.mech{display:grid;gap:0;margin:26px auto 8px;counter-reset:mech}
+.mech .m-item{display:grid;grid-template-columns:178px minmax(0,1fr);gap:6px 26px;padding:22px 0;border-top:1px solid var(--line)}
+.mech .m-item:last-child{border-bottom:1px solid var(--line)}
+.mech .m-item h3{font-family:var(--display);font-size:18.5px;font-weight:800;margin:0;line-height:1.45;color:var(--ink)}
+.mech .m-item h3 small{display:block;font-family:var(--mono);font-size:10.5px;font-weight:400;letter-spacing:.08em;color:var(--ink-3);margin-bottom:3px}
+.mech .m-item p{font-size:15.5px;line-height:1.85;margin:0}
+@media (max-width:680px){
+  .mech .m-item{grid-template-columns:1fr}
+}
+
+/* ---------- 证据表 ---------- */
+.evidence{margin:30px auto 34px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+.evidence table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65}
+.evidence thead th{background:var(--bg-2);color:var(--ink);font-family:var(--display);font-weight:800;font-size:12.5px;letter-spacing:.04em;text-align:left;padding:13px 16px;border-bottom:1px solid var(--line-2);white-space:nowrap}
+.evidence td{padding:14px 16px;vertical-align:top;border-bottom:1px solid var(--line);color:var(--ink-2)}
+.evidence tr:last-child td{border-bottom:0}
+.evidence td:first-child{color:var(--ink);font-weight:700;width:19%}
+.evidence td:nth-child(2){width:47%}
+.evidence td:nth-child(3){width:34%}
+.evidence td b{color:var(--ink);font-weight:700}
+.evidence .ev-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.evidence .d-strong{background:var(--mint)}
+.evidence .d-mid{background:var(--amber)}
+.evidence .d-weak{background:var(--coral)}
+.evidence .ev-key{display:flex;flex-wrap:wrap;gap:8px 18px;padding:12px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3);background:var(--surface-2)}
+.evidence .ev-key span{display:inline-flex;align-items:center}
+.ev-table-wrap{overflow-x:auto}
+@media (max-width:760px){
+  .evidence table{min-width:700px}
+}
+
+/* ---------- 行动清单 ---------- */
+.steps{margin:28px auto 10px;display:grid;gap:0}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 18px;padding:22px 0;border-top:1px solid var(--line)}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step .s-n{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--coral);letter-spacing:.06em;padding-top:5px}
+.step h3{font-family:var(--display);font-size:20px;font-weight:800;margin:0 0 6px;line-height:1.4}
+.step p{font-size:15.5px;line-height:1.85;margin:0}
+.logbox{margin:28px auto 10px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+.logbox h3{font-family:var(--display);font-size:17px;font-weight:800;margin:0;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--bg-2)}
+.logbox table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6}
+.logbox th,.logbox td{padding:10px 18px;text-align:left;border-bottom:1px solid var(--line)}
+.logbox th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink-3);font-weight:500}
+.logbox tr:last-child td{border-bottom:0}
+.logbox td:first-child{color:var(--ink);font-weight:700;white-space:nowrap}
+.logbox td{color:var(--ink-2)}
+
+/* ---------- 结语与文献 ---------- */
+.end-note{margin:64px auto 8px;padding:34px 36px;border-radius:20px;background:var(--night);color:#f3e9d8;position:relative;overflow:hidden;border:1px solid var(--n-line)}
+.end-note p{font-family:var(--serif);font-size:clamp(21px,2.4vw,27px);line-height:1.85;margin:0;max-width:700px;letter-spacing:.01em}
+.end-note p b{color:#ffc266;font-weight:700}
+.end-sign{display:block;margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#8590af}
+.refs-head{display:flex;align-items:baseline;gap:14px;border-top:2px solid var(--ink);padding-top:16px;margin-top:64px;margin-bottom:8px}
+.refs-head h2{font-family:var(--display);font-size:24px;font-weight:800}
+.refs-head span{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);letter-spacing:.06em}
+.refs{list-style:none;padding:0;margin:10px auto 0;columns:2;column-gap:34px}
+.refs li{break-inside:avoid;font-size:12.5px;line-height:1.68;color:var(--ink-2);margin-bottom:10px;padding-left:26px;position:relative}
+.refs li .rn{position:absolute;left:0;top:0;font-family:var(--mono);font-size:10.5px;color:var(--coral);font-weight:700}
+.refs li a{color:var(--ink-3);word-break:normal;overflow-wrap:break-word}
+.refs li a:hover{color:var(--cobalt)}
+@media (max-width:760px){
+  .refs{columns:1}
+  .end-note{padding:26px 22px}
+}
+footer.foot{max-width:1132px;margin:56px auto 0;padding:22px 20px 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-3)}
+footer.foot a{color:var(--ink-2)}
+
+/* ---------- 动效与降级 ---------- */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+}
+
+/* ============================================================
+   V2：统一版心 · 全宽舞台带 · 浅色/深色完整适配
+   规则：正文与内联图表统一 852px；只有首屏、三处间奏、实验台带、
+   参考文献带四个“舞台时刻”全宽铺开，且全部随主题切换。
+   ============================================================ */
+.wrap{display:none}
+.sec-head{scroll-margin-top:74px}
+#lab,.refs-band{scroll-margin-top:62px}
+
+/* ---------- 首屏：随主题切换 + 流动声波场 ---------- */
+.hero-band{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);min-height:min(620px,80vh)}
+.hero-band::after{background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 94%,transparent) 26%,color-mix(in srgb,var(--bg) 70%,transparent) 50%,color-mix(in srgb,var(--bg) 16%,transparent) 78%,transparent 100%)}
+.hero-in{padding:60px 20px 64px}
+.hero-copy h1{color:var(--ink)}
+.hero-copy h1 .cool{color:var(--cobalt)}
+.hero-copy h1 .warm{color:var(--coral)}
+.hero-copy h1 .and{color:var(--amber)}
+.hero-sub{color:var(--ink)}
+.hero-thesis{color:var(--ink-2)}
+.hero-thesis b{color:var(--ink)}
+.hero-meta{color:var(--ink-3)}
+.hero-meta i{background:var(--coral)}
+.btn-coral{background:var(--coral);color:var(--bg)}
+.btn-coral:hover{background:color-mix(in srgb,var(--coral) 86%,var(--ink))}
+.btn-ghost{border:1px solid var(--line-2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink-3);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+@media (max-width:860px){
+  .hero-band{min-height:0}
+  .hero-in{padding:44px 20px 42px}
+  .hero-band::after{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 88%,transparent) 0%,color-mix(in srgb,var(--bg) 78%,transparent) 55%,color-mix(in srgb,var(--bg) 92%,transparent) 100%)}
+}
+
+/* ---------- 间奏：全宽色带，随主题切换 ---------- */
+.interlude{width:100%;max-width:none;margin:80px 0 0;border-radius:0;border:0;scroll-margin-top:62px}
+.interlude .il-in{max-width:1132px;margin:0 auto;padding:64px 20px 62px}
+.interlude .il-text{max-width:560px}
+.interlude .il-tag{color:var(--il-tag)}
+.interlude .il-text b{color:var(--il-hl)}
+.il-rings{fill:none;stroke:var(--il-ring)}
+.il-wave-a{fill:none;stroke:var(--il-wave);stroke-width:2.4}
+.il-wave-b{fill:none;stroke:var(--il-wave2);stroke-width:1.8}
+.il-dots{fill:var(--il-dot)}
+.il-stars{fill:var(--il-ring)}
+.il-navy{--il-bg:#0b1022;--il-ink:#f3e9d8;--il-tag:#ffc266;--il-hl:#ff9078;--il-ring:#8fa2ff;--il-wave:#ff7c60;--il-wave2:#ffc266;--il-dot:#ffc266;background:var(--il-bg);color:var(--il-ink)}
+.il-coral{--il-bg:#ff7c60;--il-ink:#1c1220;--il-tag:rgba(28,18,32,.74);--il-hl:#fffaf2;--il-ring:#1c1220;--il-wave:#1c1220;--il-wave2:#1c1220;--il-dot:#fffaf2;background:var(--il-bg);color:var(--il-ink)}
+.il-cobalt{--il-bg:#2740d6;--il-ink:#eff1ff;--il-tag:#ffd27a;--il-hl:#ffd27a;--il-ring:#ffd27a;--il-wave:#6bd8b8;--il-wave2:#ffd27a;--il-dot:#ffd27a;background:var(--il-bg);color:var(--il-ink)}
+html[data-theme="light"] .il-navy,html.is-light .il-navy{--il-bg:#e9edff;--il-ink:#1b2340;--il-tag:#2a45d8;--il-hl:#c93a22;--il-ring:#2a45d8;--il-wave:#c93a22;--il-wave2:#8f5a0c;--il-dot:#c93a22}
+html[data-theme="light"] .il-cobalt,html.is-light .il-cobalt{--il-bg:#e3e9ff;--il-ink:#16215a;--il-tag:#2a45d8;--il-hl:#c93a22;--il-ring:#2a45d8;--il-wave:#0b6b56;--il-wave2:#c93a22;--il-dot:#c93a22}
+@media (prefers-color-scheme: light){
+  html:not([data-theme]):not(.is-light) .il-navy{--il-bg:#e9edff;--il-ink:#1b2340;--il-tag:#2a45d8;--il-hl:#c93a22;--il-ring:#2a45d8;--il-wave:#c93a22;--il-wave2:#8f5a0c;--il-dot:#c93a22}
+  html:not([data-theme]):not(.is-light) .il-cobalt{--il-bg:#e3e9ff;--il-ink:#16215a;--il-tag:#2a45d8;--il-hl:#c93a22;--il-ring:#2a45d8;--il-wave:#0b6b56;--il-wave2:#c93a22;--il-dot:#c93a22}
+}
+@media (max-width:860px){
+  .interlude{margin-top:56px}
+  .interlude .il-in{padding:38px 16px 40px}
+  .interlude .il-art{width:100%;opacity:.26}
+  .interlude .il-text{font-size:20px}
+}
+
+/* ---------- 实验台：独立全宽舞台带 + 深浅色自适应 ---------- */
+.studio-band{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:56px 0 60px;margin-top:8px}
+.lab{margin:0 auto;background:var(--surface);color:var(--ink);border:1px solid var(--line-2);border-radius:22px}
+.lab::before{background:radial-gradient(620px 320px at 12% 0%,var(--cobalt-soft),transparent 60%),radial-gradient(560px 300px at 90% 100%,var(--coral-soft),transparent 62%)}
+.lab-head h3{color:var(--ink)}
+.lab-head p{color:var(--ink-3)}
+.lab-badge{color:var(--mint);border-color:color-mix(in srgb,var(--mint) 42%,transparent)}
+.lab-badge i{background:var(--mint)}
+.lab-stage{background:var(--bg-2);border:1px solid var(--line);min-height:400px;display:block;position:relative;overflow:hidden}
+.lab-stage canvas{position:absolute;inset:0;width:100%;height:100%;min-height:0;display:block}
+.lab-hud .hud-chord{color:var(--ink)}
+.lab-hud .hud-key{color:var(--ink-3)}
+.lab-hud .hud-bpm{color:var(--amber)}
+.lab-play{background:var(--coral);color:var(--bg)}
+.lab-play:hover{background:color-mix(in srgb,var(--coral) 86%,var(--ink))}
+.lab-hint{color:var(--ink-2);background:color-mix(in srgb,var(--surface) 84%,transparent);border:1px solid var(--line)}
+.lab-hint b{color:var(--ink)}
+.preset{border:1px solid var(--line-2);background:color-mix(in srgb,var(--ink) 4%,transparent);color:var(--ink)}
+.preset small{color:var(--ink-3)}
+.preset:hover{border-color:var(--ink-3)}
+.preset[aria-pressed="true"]{border-color:transparent;background:var(--cobalt);color:var(--bg)}
+.preset[aria-pressed="true"] small{color:inherit;opacity:.72}
+.preset[data-p="lift"][aria-pressed="true"]{background:var(--amber);color:var(--bg)}
+.preset[data-p="lift"][aria-pressed="true"] small{color:inherit}
+.preset[data-p="vent"][aria-pressed="true"]{background:var(--coral);color:var(--bg)}
+.preset[data-p="vent"][aria-pressed="true"] small{color:inherit}
+.preset[data-p="hold"][aria-pressed="true"]{background:var(--mint);color:var(--bg)}
+.preset[data-p="hold"][aria-pressed="true"] small{color:inherit}
+.lab-field label{color:var(--ink-2)}
+.lab-field output{color:var(--amber)}
+.lab-field select{background-color:var(--bg-2);color:var(--ink);border:1px solid var(--line-2)}
+.lab-field select:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.lab-field input[type=range]{--c:var(--cobalt)}
+.lab-field input[type=range][data-c="coral"]{--c:var(--coral)}
+.lab-field input[type=range][data-c="amber"]{--c:var(--amber)}
+.lab-field input[type=range][data-c="mint"]{--c:var(--mint)}
+.lab-field input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--c) 0 var(--p),color-mix(in srgb,var(--ink) 18%,transparent) var(--p) 100%)}
+.lab-field input[type=range]::-moz-range-track{background:linear-gradient(to right,var(--c) 0 var(--p),color-mix(in srgb,var(--ink) 18%,transparent) var(--p) 100%)}
+.lab-field input[type=range]::-webkit-slider-thumb{background:var(--ink);border:3px solid var(--c)}
+.lab-field input[type=range]::-moz-range-thumb{background:var(--ink);border:3px solid var(--c)}
+.tgl{border:1px solid var(--line-2);background:color-mix(in srgb,var(--ink) 4%,transparent);color:var(--ink-2)}
+.tgl:hover{border-color:var(--ink-3)}
+.tgl .dot{background:var(--ink-3)}
+.tgl:has(input:checked){color:var(--ink);border-color:var(--ink-3);background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.tgl:has(input:checked) .dot{background:var(--mint);box-shadow:0 0 0 3px color-mix(in srgb,var(--mint) 22%,transparent)}
+.tgl:has(input:focus-visible){outline:2px solid var(--coral);outline-offset:2px}
+.lab-note{color:var(--ink-3);border-top:1px solid var(--line)}
+.lab-note b{color:var(--ink-2)}
+@media (max-width:1172px){
+  .studio-band{padding:40px 0 44px}
+}
+@media (max-width:600px){
+  .studio-band{padding:30px 0 34px}
+  .lab{border-radius:18px}
+  .lab-body{padding:4px 14px 18px}
+  .lab-head{padding:20px 16px 12px}
+  .lab-note{padding:12px 16px 16px}
+  .lab-hud{top:12px;left:14px;right:14px}
+  .lab-stage-bar{left:14px;right:14px;bottom:12px}
+  .lab-stage{min-height:340px}
+}
+
+/* ---------- 证据列表（852 宽） ---------- */
+.evidence{margin:28px auto 32px;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.ev-key{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px 20px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink-3);background:var(--bg-2)}
+.ev-key span{display:inline-flex;align-items:center}
+.ev-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;flex:none}
+.d-strong{background:var(--mint)}
+.d-mid{background:var(--amber)}
+.d-weak{background:var(--coral)}
+.ev{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 26px;padding:22px 20px;border-bottom:1px solid var(--line)}
+.ev:last-child{border-bottom:0}
+.ev h3{font-family:var(--display);font-size:18px;font-weight:800;line-height:1.45;margin:0 0 8px;color:var(--ink);letter-spacing:-.005em}
+.ev-cert{display:inline-flex;align-items:flex-start;font-size:12px;color:var(--ink-3);line-height:1.55}
+.ev-cert .ev-dot{margin-right:6px;margin-top:5px}
+.ev p{font-size:14.5px;line-height:1.8;margin:0 0 8px;color:var(--ink-2)}
+.ev p:last-child{margin-bottom:0}
+.ev .ev-res b{color:var(--ink);font-weight:700}
+@media (max-width:680px){
+  .ev{grid-template-columns:1fr;gap:6px;padding:18px 16px}
+  .ev h3{font-size:17px;margin-bottom:4px}
+  .ev-key{padding:11px 16px;gap:6px 16px}
+}
+
+/* ---------- 结语与参考文献带 ---------- */
+.end-note{background:var(--surface);color:var(--ink);border:1px solid var(--line-2)}
+html[data-theme="light"] .end-note,html.is-light .end-note{background:#eef1ff;border-color:#d3daf6}
+@media (prefers-color-scheme: light){
+  html:not([data-theme]):not(.is-light) .end-note{background:#eef1ff;border-color:#d3daf6}
+}
+.end-note p b{color:var(--coral)}
+.end-sign{color:var(--ink-3)}
+.refs-band{background:var(--bg-2);border-top:1px solid var(--line);margin-top:72px;padding:54px 0 58px}
+.refs-band .paper>.refs-head{max-width:1132px;margin:0 0 22px;padding:0;border-top:0}
+.refs-band .refs{margin-top:0}
+footer.foot{margin-top:0;max-width:1132px}
+
+/* ============================================================
+   V3：深色改为暖炭墨底 + 低饱和四色；间奏深色用暗色舞台
+   ============================================================ */
+:root{
+  --bg:#131210; --bg-2:#191713; --surface:#1f1c17; --surface-2:#181612;
+  --ink:#f2ede3; --ink-2:#c8c0b2; --ink-3:#928a7c;
+  --cobalt:#a6b9ff; --coral:#f2a37f; --amber:#ecc77f; --mint:#9fd3b9;
+  --cobalt-soft:rgba(166,185,255,.14); --coral-soft:rgba(242,163,127,.14);
+  --line:rgba(242,237,227,.12); --line-2:rgba(242,237,227,.26);
+  --nav:#928a7c; --nav-on:#f2ede3;
+}
+::selection{background:var(--coral);color:var(--bg)}
+
+/* 间奏：深色用暗色舞台，浅色保持明快色带 */
+.il-navy{--il-bg:#16201d;--il-ink:#efe7d8;--il-tag:#ecc77f;--il-hl:#f2a37f;--il-ring:#7fb9a3;--il-wave:#f2a37f;--il-wave2:#ecc77f;--il-dot:#ecc77f;background:var(--il-bg);color:var(--il-ink)}
+.il-coral{--il-bg:#3a241c;--il-ink:#f5e7da;--il-tag:#e7b595;--il-hl:#f8cfae;--il-ring:#f2a37f;--il-wave:#f2a37f;--il-wave2:#ecc77f;--il-dot:#f5e7da;background:var(--il-bg);color:var(--il-ink)}
+.il-cobalt{--il-bg:#1b2140;--il-ink:#e9ebfb;--il-tag:#ecc77f;--il-hl:#ecc77f;--il-ring:#ecc77f;--il-wave:#9fd3b9;--il-wave2:#ecc77f;--il-dot:#ecc77f;background:var(--il-bg);color:var(--il-ink)}
+html[data-theme="light"] .il-navy,html.is-light .il-navy{--il-bg:#e9edff;--il-ink:#1b2340;--il-tag:#2a45d8;--il-hl:#c93a22;--il-ring:#2a45d8;--il-wave:#c93a22;--il-wave2:#8f5a0c;--il-dot:#c93a22}
+html[data-theme="light"] .il-coral,html.is-light .il-coral{--il-bg:#ff7c60;--il-ink:#1c1220;--il-tag:rgba(28,18,32,.74);--il-hl:#fffaf2;--il-ring:#1c1220;--il-wave:#1c1220;--il-wave2:#1c1220;--il-dot:#fffaf2}
+html[data-theme="light"] .il-cobalt,html.is-light .il-cobalt{--il-bg:#e3e9ff;--il-ink:#16215a;--il-tag:#2a45d8;--il-hl:#c93a22;--il-ring:#2a45d8;--il-wave:#0b6b56;--il-wave2:#c93a22;--il-dot:#c93a22}
+@media (prefers-color-scheme: light){
+  html:not([data-theme]):not(.is-light) .il-navy{--il-bg:#e9edff;--il-ink:#1b2340;--il-tag:#2a45d8;--il-hl:#c93a22;--il-ring:#2a45d8;--il-wave:#c93a22;--il-wave2:#8f5a0c;--il-dot:#c93a22}
+  html:not([data-theme]):not(.is-light) .il-coral{--il-bg:#ff7c60;--il-ink:#1c1220;--il-tag:rgba(28,18,32,.74);--il-hl:#fffaf2;--il-ring:#1c1220;--il-wave:#1c1220;--il-wave2:#1c1220;--il-dot:#fffaf2}
+  html:not([data-theme]):not(.is-light) .il-cobalt{--il-bg:#e3e9ff;--il-ink:#16215a;--il-tag:#2a45d8;--il-hl:#c93a22;--il-ring:#2a45d8;--il-wave:#0b6b56;--il-wave2:#c93a22;--il-dot:#c93a22}
+}
+
+/* 实验台补充：分隔线 & 配方说明 */
+.lab-toggles{border-top:1px solid var(--line)}
+.lab-note p{margin:0 0 7px}
+.lab-note p:last-child{margin-bottom:0}
+.lab-note .recipe{color:var(--ink-2)}
+.lab-note .recipe b{color:var(--ink)}
+.lab-note .recipe b:first-child{color:var(--amber)}
+
+/* ============================================================
+   V4：去掉琥珀/暖棕，换成冷调清爽深色：墨青黑 + 天蓝 / 薄荷 / 丁香 / 玫瑰
+   ============================================================ */
+:root{
+  --bg:#0f1418; --bg-2:#141b21; --surface:#192128; --surface-2:#121920;
+  --ink:#f1f6f5; --ink-2:#c2cfd3; --ink-3:#8b9da4;
+  --cobalt:#8cc2ff; --coral:#ffa3b3; --amber:#7fe3d4; --mint:#c7b8ff;
+  --cobalt-soft:rgba(140,194,255,.14); --coral-soft:rgba(255,163,179,.14);
+  --line:rgba(214,236,240,.12); --line-2:rgba(214,236,240,.26);
+  --nav:#8b9da4; --nav-on:#f1f6f5;
+}
+html[data-theme="light"], html.is-light{
+  --cobalt:#2557d6; --coral:#cf452d; --amber:#0e7490; --mint:#0b6b56;
+  --cobalt-soft:rgba(37,87,214,.10); --coral-soft:rgba(207,69,45,.10);
+}
+@media (prefers-color-scheme: light){
+  html:not([data-theme]):not(.is-light){
+    --cobalt:#2557d6; --coral:#cf452d; --amber:#0e7490; --mint:#0b6b56;
+    --cobalt-soft:rgba(37,87,214,.10); --coral-soft:rgba(207,69,45,.10);
+  }
+}
+
+/* 间奏：深色为清凉的深青 / 深梅 / 深靛舞台；浅色保持淡蓝紫与珊瑚 */
+.il-navy{--il-bg:#0e2423;--il-ink:#eaf6f2;--il-tag:#7fe3d4;--il-hl:#ffb0bd;--il-ring:#7fe3d4;--il-wave:#ffa3b3;--il-wave2:#8cc2ff;--il-dot:#7fe3d4;background:var(--il-bg);color:var(--il-ink)}
+.il-coral{--il-bg:#2b1c2e;--il-ink:#f6e9f0;--il-tag:#ffa3b3;--il-hl:#ffc2cc;--il-ring:#ffa3b3;--il-wave:#ffa3b3;--il-wave2:#c7b8ff;--il-dot:#ffd0d8;background:var(--il-bg);color:var(--il-ink)}
+.il-cobalt{--il-bg:#151f3c;--il-ink:#e9f0ff;--il-tag:#7fe3d4;--il-hl:#7fe3d4;--il-ring:#7fe3d4;--il-wave:#c7b8ff;--il-wave2:#8cc2ff;--il-dot:#8cc2ff;background:var(--il-bg);color:var(--il-ink)}
+html[data-theme="light"] .il-navy,html.is-light .il-navy{--il-bg:#e9edff;--il-ink:#1b2340;--il-tag:#2557d6;--il-hl:#cf452d;--il-ring:#2557d6;--il-wave:#cf452d;--il-wave2:#0e7490;--il-dot:#cf452d}
+html[data-theme="light"] .il-coral,html.is-light .il-coral{--il-bg:#ff7c60;--il-ink:#1c1220;--il-tag:rgba(28,18,32,.74);--il-hl:#fffaf2;--il-ring:#1c1220;--il-wave:#1c1220;--il-wave2:#1c1220;--il-dot:#fffaf2}
+html[data-theme="light"] .il-cobalt,html.is-light .il-cobalt{--il-bg:#e3e9ff;--il-ink:#16215a;--il-tag:#2557d6;--il-hl:#cf452d;--il-ring:#2557d6;--il-wave:#0b6b56;--il-wave2:#cf452d;--il-dot:#cf452d}
+@media (prefers-color-scheme: light){
+  html:not([data-theme]):not(.is-light) .il-navy{--il-bg:#e9edff;--il-ink:#1b2340;--il-tag:#2557d6;--il-hl:#cf452d;--il-ring:#2557d6;--il-wave:#cf452d;--il-wave2:#0e7490;--il-dot:#cf452d}
+  html:not([data-theme]):not(.is-light) .il-coral{--il-bg:#ff7c60;--il-ink:#1c1220;--il-tag:rgba(28,18,32,.74);--il-hl:#fffaf2;--il-ring:#1c1220;--il-wave:#1c1220;--il-wave2:#1c1220;--il-dot:#fffaf2}
+  html:not([data-theme]):not(.is-light) .il-cobalt{--il-bg:#e3e9ff;--il-ink:#16215a;--il-tag:#2557d6;--il-hl:#cf452d;--il-ring:#2557d6;--il-wave:#0b6b56;--il-wave2:#cf452d;--il-dot:#cf452d}
+}
+
+/* ============================================================
+   V5：回到深蓝底（午夜蓝），保留清爽四色：天蓝 / 薄荷 / 丁香 / 玫瑰
+   ============================================================ */
+:root{
+  --bg:#0b1326; --bg-2:#101a31; --surface:#15213c; --surface-2:#0e172c;
+  --ink:#f2f5ff; --ink-2:#c3cfe6; --ink-3:#8c9bb8;
+  --cobalt:#8fb6ff; --coral:#ff9fb2; --amber:#7fe3d4; --mint:#c4b5ff;
+  --cobalt-soft:rgba(143,182,255,.15); --coral-soft:rgba(255,159,178,.14);
+  --line:rgba(200,220,255,.13); --line-2:rgba(200,220,255,.27);
+  --nav:#8c9bb8; --nav-on:#f2f5ff;
+}
+.il-navy{--il-bg:#0c1b33;--il-ink:#eaf3ff;--il-tag:#7fe3d4;--il-hl:#ffb0bd;--il-ring:#7fe3d4;--il-wave:#ff9fb2;--il-wave2:#8fb6ff;--il-dot:#7fe3d4;background:var(--il-bg);color:var(--il-ink)}
+.il-coral{--il-bg:#221a3c;--il-ink:#f3ecff;--il-tag:#ff9fb2;--il-hl:#ffc2cc;--il-ring:#ff9fb2;--il-wave:#ff9fb2;--il-wave2:#c4b5ff;--il-dot:#ffd0d8;background:var(--il-bg);color:var(--il-ink)}
+.il-cobalt{--il-bg:#101d45;--il-ink:#e9f0ff;--il-tag:#7fe3d4;--il-hl:#7fe3d4;--il-ring:#7fe3d4;--il-wave:#c4b5ff;--il-wave2:#8fb6ff;--il-dot:#8fb6ff;background:var(--il-bg);color:var(--il-ink)}
+
+/* ---------- 悬浮声音胶囊：任何位置都能关闭声音 ---------- */
+.sound-dock{position:fixed;right:22px;bottom:22px;z-index:95;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--surface) 92%,transparent);color:var(--ink);border:1px solid var(--line-2);box-shadow:0 10px 28px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.10);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;visibility:hidden;transform:translateY(10px);pointer-events:none;transition:opacity .22s ease,transform .22s ease,visibility .22s ease}
+.sound-dock.on{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.dock-go{appearance:none;border:0;background:transparent;color:inherit;display:flex;align-items:center;gap:11px;padding:6px 10px 6px 8px;cursor:pointer;border-radius:999px;font-family:var(--sans);text-align:left;min-width:0}
+.dock-go:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.dock-go:focus-visible,.dock-stop:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.dock-bars{display:inline-flex;align-items:flex-end;gap:2.5px;height:16px;width:22px;flex:none}
+.dock-bars i{display:block;width:3px;border-radius:2px;height:6px;background:var(--amber);animation:dockbar .9s ease-in-out infinite}
+.dock-bars i:nth-child(2){animation-delay:-.25s;background:var(--cobalt)}
+.dock-bars i:nth-child(3){animation-delay:-.5s;background:var(--coral)}
+.dock-bars i:nth-child(4){animation-delay:-.12s;background:var(--mint)}
+@keyframes dockbar{0%,100%{height:5px}50%{height:16px}}
+.dock-txt{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.dock-txt b{font-family:var(--display);font-size:13px;font-weight:800;white-space:nowrap;color:var(--ink)}
+.dock-txt small{font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:var(--ink-3);white-space:nowrap}
+.dock-stop{appearance:none;flex:none;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px 0 12px;border-radius:999px;border:0;background:var(--coral);color:var(--bg);font-family:var(--sans);font-size:13px;font-weight:700;cursor:pointer;transition:transform .16s,filter .16s}
+.dock-stop:hover{transform:scale(1.04);filter:brightness(1.05)}
+.dock-stop:active{transform:scale(.96)}
+.dock-stop svg{width:13px;height:13px;fill:currentColor;flex:none}
+@media (max-width:600px){
+  .sound-dock{left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));justify-content:space-between}
+  .dock-go{flex:1;min-width:0}
+  .dock-txt{flex:1;overflow:hidden}
+  .dock-txt b,.dock-txt small{overflow:hidden;text-overflow:ellipsis}
+}
+@media (prefers-reduced-motion: reduce){
+  .dock-bars i{animation:none;height:10px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html" aria-label="LIGHTBOX 首页">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 6.5v11M9.4 9.2c-1.7 1-1.7 2.6 0 3.6s1.7 2.6 0 3.6M14.6 9.2c1.7 1 1.7 2.6 0 3.6s-1.7 2.6 0 3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>LIGHTBOX</span><small>TECH&nbsp;/&nbsp;MIND</small>
+    </a>
+    <nav class="nav" aria-label="章节导航">
+      <a href="#verdict">结论</a>
+      <a href="#ch1">推断链</a>
+      <a href="#ch2">断层</a>
+      <a href="#ch3">为什么听</a>
+      <a href="#ch4">机制</a>
+      <a href="#lab" class="lab-link">实验台</a>
+      <a href="#ch5">证据</a>
+      <a href="#ch6">怎么用</a>
+      <a href="#refs">文献</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深浅色主题" title="切换主题">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="hero-band" aria-label="开篇">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <div class="hero-copy">
+      <h1><span class="cool">镜子</span><span class="and">与</span><span class="warm">工具</span></h1>
+      <p class="hero-sub">音乐如何映照、又如何调节我们</p>
+      <p class="hero-thesis">又到年度歌单刷屏的时候。它确实在映照我们，只是那面镜子比报告里写的模糊得多；而当你按下播放键，音乐做的另一件事——<b>调节此刻的你</b>——反而更真实，也更可验证。</p>
+      <div class="hero-cta">
+        <a class="btn btn-coral" href="#lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5-10-6.5Z"/></svg>打开声音实验台</a>
+        <a class="btn btn-ghost" href="#verdict">先看结论</a>
+      </div>
+      <div class="hero-meta">
+        <span><i></i>科普长文 · 约 24 分钟</span>
+        <span><i></i>33 篇文献 · 1 台现场合成器</span>
+        <span><i></i>2026.12</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="verdict" id="verdict">
+  <div class="paper">
+    <div class="verdict-lead">
+      <h2><span class="vc">歌单</span>读不出性格，<br>音乐却真的能<span class="vw">调节</span>你。</h2>
+      <div class="verdict-aside">
+        <p>前半句关于“镜子”：音乐偏好与人格之间有统计关联，但效应量小、断点多，落到个人身上几乎不能当判词。</p>
+        <p>后半句关于“工具”：节奏、调式、音色、预期与情境可以被拆开调节，而它在疼痛、焦虑、睡眠与步态上的作用，已经有了可对照的临床证据。</p>
+      </div>
+    </div>
+    <div class="verdict-points">
+      <div class="vpoint">
+        <span class="vp-n">01</span>
+        <h3>关联很弱，别拿歌单做测试</h3>
+        <p>人格与偏好的相关多在 <b>r≈0.1–0.4</b> 之间 [1][2][3][4]。哪怕 r 达到 0.30，高分组与低分组的偏好分布仍重叠约 <b>75%</b>；歌单适合当线索，不够当判词。</p>
+      </div>
+      <div class="vpoint">
+        <span class="vp-n">02</span>
+        <h3>反差是结构性的，不是异常</h3>
+        <p>同一首歌可以同时用于合群、独处、身份表达和情绪调节 [6][7][8][9]；同一种风格内部，至少藏着 <b>4–6 种</b>不同的听众 [14]。反差不是品味出了错，而是“谁在听”这个问法不够用。</p>
+      </div>
+      <div class="vpoint">
+        <span class="vp-n">03</span>
+        <h3>疗愈有证据，但边界很清楚</h3>
+        <p>疼痛、术前焦虑、压力、睡眠、抑郁及中风步态有不同程度证据 [21][22][23][24][25][27][28]；痴呆的焦虑与行为症状证据很弱 [27]，所谓“莫扎特效应”则基本不成立 [30][31]。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第一章 ================= -->
+<div class="paper">
+  <div class="sec-head" id="ch1" data-nav="推断链" style="margin-top:78px">
+    <div class="sec-k"><span class="sec-n">CHAPTER 01</span></div>
+    <h2>一条被寄予厚望的推断链</h2>
+    <p class="sec-dek">从“你听什么”推到“你是谁”，中间要过三道假设。</p>
+  </div>
+
+  <p class="lead">年度报告的逻辑很顺：你听了很多歌，歌有风格，风格对应一群人，于是报告像一个懂你的朋友，说出一些关于你的形容词。这条推断链并非凭空而来，它确实有一批严肃的心理学研究打底。</p>
+
+  <p>最早的系统工作来自 Rentfrow 与 Gosling：六项研究、超过 3,500 名被试，把日常音乐偏好归纳成四个维度——<b>反思与复杂、强烈与叛逆、明快与常规、精力与节奏</b>（常写作 Reflective &amp; Complex、Intense &amp; Rebellious、Upbeat &amp; Conventional、Energetic &amp; Rhythmic）[1]。后来同一批学者又用大样本把结构精炼成五因素模型 MUSIC：Mellow、Unpretentious、Sophisticated、Intense、Contemporary [2]。</p>
+
+  <p>人格那一侧用的是大五模型。把两边对上，确实能看到一些稳定的相关：<b>开放性</b>与反思、复杂、先锋的偏好相关；<b>外向性</b>与精力充沛、节奏强的偏好相关 [1][2][4]。Nave 等人用 22,252 段陌生音乐片段和 21,929 条 Facebook 点赞做了两项研究，发现音乐偏好能够预测人格，但稳定预测到的主要是开放性与外向性 [3]。Schäfer 与 Mehlhorn 的元分析也提醒：整体效应量偏小，最稳定的两条正是“开放性—反思与复杂”和“外向性—精力与节奏” [4]。</p>
+
+  <div class="rfigure" role="group" aria-label="相关系数 r 等于 0.30 时两组分布的重叠">
+    <svg class="rchart" viewBox="0 0 520 250" role="img" aria-label="r 等于 0.30 时，高分组与低分组两条偏好分布仍有约 75% 重叠">
+  <line class="rc-axis" x1="24" y1="205" x2="496" y2="205"/>
+  <path class="rc-low" d="M24.0 204.8 L27.4 204.8 L30.7 204.7 L34.1 204.6 L37.5 204.6 L40.9 204.5 L44.2 204.3 L47.6 204.2 L51.0 204.0 L54.3 203.8 L57.7 203.6 L61.1 203.3 L64.5 203.0 L67.8 202.7 L71.2 202.3 L74.6 201.8 L77.9 201.2 L81.3 200.6 L84.7 199.8 L88.1 199.0 L91.4 198.0 L94.8 197.0 L98.2 195.7 L101.5 194.4 L104.9 192.9 L108.3 191.2 L111.7 189.3 L115.0 187.2 L118.4 184.9 L121.8 182.4 L125.1 179.7 L128.5 176.7 L131.9 173.5 L135.3 170.1 L138.6 166.3 L142.0 162.4 L145.4 158.1 L148.7 153.6 L152.1 148.9 L155.5 143.9 L158.9 138.7 L162.2 133.3 L165.6 127.7 L169.0 122.0 L172.3 116.1 L175.7 110.1 L179.1 104.0 L182.5 97.9 L185.8 91.8 L189.2 85.7 L192.6 79.7 L195.9 73.9 L199.3 68.2 L202.7 62.7 L206.1 57.5 L209.4 52.6 L212.8 48.1 L216.2 43.9 L219.5 40.2 L222.9 37.0 L226.3 34.2 L229.7 32.0 L233.0 30.3 L236.4 29.1 L239.8 28.5 L243.1 28.5 L246.5 29.1 L249.9 30.3 L253.3 32.0 L256.6 34.2 L260.0 37.0 L263.4 40.2 L266.7 44.0 L270.1 48.1 L273.5 52.7 L276.9 57.6 L280.2 62.8 L283.6 68.2 L287.0 73.9 L290.3 79.8 L293.7 85.8 L297.1 91.8 L300.5 97.9 L303.8 104.1 L307.2 110.1 L310.6 116.1 L313.9 122.0 L317.3 127.8 L320.7 133.4 L324.1 138.8 L327.4 144.0 L330.8 148.9 L334.2 153.7 L337.5 158.1 L340.9 162.4 L344.3 166.4 L347.7 170.1 L351.0 173.5 L354.4 176.8 L357.8 179.7 L361.1 182.5 L364.5 185.0 L367.9 187.2 L371.3 189.3 L374.6 191.2 L378.0 192.9 L381.4 194.4 L384.7 195.8 L388.1 197.0 L391.5 198.0 L394.9 199.0 L398.2 199.8 L401.6 200.6 L405.0 201.2 L408.3 201.8 L411.7 202.3 L415.1 202.7 L418.5 203.0 L421.8 203.4 L425.2 203.6 L428.6 203.8 L431.9 204.0 L435.3 204.2 L438.7 204.3 L442.1 204.5 L445.4 204.6 L448.8 204.6 L452.2 204.7 L455.5 204.8 L458.9 204.8 L462.3 204.8 L465.7 204.9 L469.0 204.9 L472.4 204.9 L475.8 204.9 L479.1 204.9 L482.5 205.0 L485.9 205.0 L489.3 205.0 L492.6 205.0 L496.0 205.0 L496 205 L24 205 Z"/>
+  <path class="rc-high" d="M24.0 205.0 L27.4 205.0 L30.7 205.0 L34.1 205.0 L37.5 205.0 L40.9 204.9 L44.2 204.9 L47.6 204.9 L51.0 204.9 L54.3 204.9 L57.7 204.8 L61.1 204.8 L64.5 204.8 L67.8 204.7 L71.2 204.6 L74.6 204.6 L77.9 204.5 L81.3 204.3 L84.7 204.2 L88.1 204.0 L91.4 203.8 L94.8 203.6 L98.2 203.4 L101.5 203.0 L104.9 202.7 L108.3 202.3 L111.7 201.8 L115.0 201.2 L118.4 200.6 L121.8 199.8 L125.1 199.0 L128.5 198.0 L131.9 197.0 L135.3 195.8 L138.6 194.4 L142.0 192.9 L145.4 191.2 L148.7 189.3 L152.1 187.2 L155.5 185.0 L158.9 182.5 L162.2 179.7 L165.6 176.8 L169.0 173.5 L172.3 170.1 L175.7 166.4 L179.1 162.4 L182.5 158.1 L185.8 153.7 L189.2 148.9 L192.6 144.0 L195.9 138.8 L199.3 133.4 L202.7 127.8 L206.1 122.0 L209.4 116.1 L212.8 110.1 L216.2 104.1 L219.5 97.9 L222.9 91.8 L226.3 85.8 L229.7 79.8 L233.0 73.9 L236.4 68.2 L239.8 62.8 L243.1 57.6 L246.5 52.7 L249.9 48.1 L253.3 44.0 L256.6 40.2 L260.0 37.0 L263.4 34.2 L266.7 32.0 L270.1 30.3 L273.5 29.1 L276.9 28.5 L280.2 28.5 L283.6 29.1 L287.0 30.3 L290.3 32.0 L293.7 34.2 L297.1 37.0 L300.5 40.2 L303.8 43.9 L307.2 48.1 L310.6 52.6 L313.9 57.5 L317.3 62.7 L320.7 68.2 L324.1 73.9 L327.4 79.7 L330.8 85.7 L334.2 91.8 L337.5 97.9 L340.9 104.0 L344.3 110.1 L347.7 116.1 L351.0 122.0 L354.4 127.7 L357.8 133.3 L361.1 138.7 L364.5 143.9 L367.9 148.9 L371.3 153.6 L374.6 158.1 L378.0 162.4 L381.4 166.3 L384.7 170.1 L388.1 173.5 L391.5 176.7 L394.9 179.7 L398.2 182.4 L401.6 184.9 L405.0 187.2 L408.3 189.3 L411.7 191.2 L415.1 192.9 L418.5 194.4 L421.8 195.7 L425.2 197.0 L428.6 198.0 L431.9 199.0 L435.3 199.8 L438.7 200.6 L442.1 201.2 L445.4 201.8 L448.8 202.3 L452.2 202.7 L455.5 203.0 L458.9 203.3 L462.3 203.6 L465.7 203.8 L469.0 204.0 L472.4 204.2 L475.8 204.3 L479.1 204.5 L482.5 204.6 L485.9 204.6 L489.3 204.7 L492.6 204.8 L496.0 204.8 L496 205 L24 205 Z"/>
+  <path class="rc-over" d="M24.0 205.0 L27.4 205.0 L30.7 205.0 L34.1 205.0 L37.5 205.0 L40.9 204.9 L44.2 204.9 L47.6 204.9 L51.0 204.9 L54.3 204.9 L57.7 204.8 L61.1 204.8 L64.5 204.8 L67.8 204.7 L71.2 204.6 L74.6 204.6 L77.9 204.5 L81.3 204.3 L84.7 204.2 L88.1 204.0 L91.4 203.8 L94.8 203.6 L98.2 203.4 L101.5 203.0 L104.9 202.7 L108.3 202.3 L111.7 201.8 L115.0 201.2 L118.4 200.6 L121.8 199.8 L125.1 199.0 L128.5 198.0 L131.9 197.0 L135.3 195.8 L138.6 194.4 L142.0 192.9 L145.4 191.2 L148.7 189.3 L152.1 187.2 L155.5 185.0 L158.9 182.5 L162.2 179.7 L165.6 176.8 L169.0 173.5 L172.3 170.1 L175.7 166.4 L179.1 162.4 L182.5 158.1 L185.8 153.7 L189.2 148.9 L192.6 144.0 L195.9 138.8 L199.3 133.4 L202.7 127.8 L206.1 122.0 L209.4 116.1 L212.8 110.1 L216.2 104.1 L219.5 97.9 L222.9 91.8 L226.3 85.8 L229.7 79.8 L233.0 73.9 L236.4 68.2 L239.8 62.8 L243.1 57.6 L246.5 52.7 L249.9 48.1 L253.3 44.0 L256.6 40.2 L260.0 37.0 L263.4 40.2 L266.7 44.0 L270.1 48.1 L273.5 52.7 L276.9 57.6 L280.2 62.8 L283.6 68.2 L287.0 73.9 L290.3 79.8 L293.7 85.8 L297.1 91.8 L300.5 97.9 L303.8 104.1 L307.2 110.1 L310.6 116.1 L313.9 122.0 L317.3 127.8 L320.7 133.4 L324.1 138.8 L327.4 144.0 L330.8 148.9 L334.2 153.7 L337.5 158.1 L340.9 162.4 L344.3 166.4 L347.7 170.1 L351.0 173.5 L354.4 176.8 L357.8 179.7 L361.1 182.5 L364.5 185.0 L367.9 187.2 L371.3 189.3 L374.6 191.2 L378.0 192.9 L381.4 194.4 L384.7 195.8 L388.1 197.0 L391.5 198.0 L394.9 199.0 L398.2 199.8 L401.6 200.6 L405.0 201.2 L408.3 201.8 L411.7 202.3 L415.1 202.7 L418.5 203.0 L421.8 203.4 L425.2 203.6 L428.6 203.8 L431.9 204.0 L435.3 204.2 L438.7 204.3 L442.1 204.5 L445.4 204.6 L448.8 204.6 L452.2 204.7 L455.5 204.8 L458.9 204.8 L462.3 204.8 L465.7 204.9 L469.0 204.9 L472.4 204.9 L475.8 204.9 L479.1 204.9 L482.5 205.0 L485.9 205.0 L489.3 205.0 L492.6 205.0 L496.0 205.0 L496 205 L24 205 Z"/>
+  <path class="rc-stroke-low" d="M24.0 204.8 L27.4 204.8 L30.7 204.7 L34.1 204.6 L37.5 204.6 L40.9 204.5 L44.2 204.3 L47.6 204.2 L51.0 204.0 L54.3 203.8 L57.7 203.6 L61.1 203.3 L64.5 203.0 L67.8 202.7 L71.2 202.3 L74.6 201.8 L77.9 201.2 L81.3 200.6 L84.7 199.8 L88.1 199.0 L91.4 198.0 L94.8 197.0 L98.2 195.7 L101.5 194.4 L104.9 192.9 L108.3 191.2 L111.7 189.3 L115.0 187.2 L118.4 184.9 L121.8 182.4 L125.1 179.7 L128.5 176.7 L131.9 173.5 L135.3 170.1 L138.6 166.3 L142.0 162.4 L145.4 158.1 L148.7 153.6 L152.1 148.9 L155.5 143.9 L158.9 138.7 L162.2 133.3 L165.6 127.7 L169.0 122.0 L172.3 116.1 L175.7 110.1 L179.1 104.0 L182.5 97.9 L185.8 91.8 L189.2 85.7 L192.6 79.7 L195.9 73.9 L199.3 68.2 L202.7 62.7 L206.1 57.5 L209.4 52.6 L212.8 48.1 L216.2 43.9 L219.5 40.2 L222.9 37.0 L226.3 34.2 L229.7 32.0 L233.0 30.3 L236.4 29.1 L239.8 28.5 L243.1 28.5 L246.5 29.1 L249.9 30.3 L253.3 32.0 L256.6 34.2 L260.0 37.0 L263.4 40.2 L266.7 44.0 L270.1 48.1 L273.5 52.7 L276.9 57.6 L280.2 62.8 L283.6 68.2 L287.0 73.9 L290.3 79.8 L293.7 85.8 L297.1 91.8 L300.5 97.9 L303.8 104.1 L307.2 110.1 L310.6 116.1 L313.9 122.0 L317.3 127.8 L320.7 133.4 L324.1 138.8 L327.4 144.0 L330.8 148.9 L334.2 153.7 L337.5 158.1 L340.9 162.4 L344.3 166.4 L347.7 170.1 L351.0 173.5 L354.4 176.8 L357.8 179.7 L361.1 182.5 L364.5 185.0 L367.9 187.2 L371.3 189.3 L374.6 191.2 L378.0 192.9 L381.4 194.4 L384.7 195.8 L388.1 197.0 L391.5 198.0 L394.9 199.0 L398.2 199.8 L401.6 200.6 L405.0 201.2 L408.3 201.8 L411.7 202.3 L415.1 202.7 L418.5 203.0 L421.8 203.4 L425.2 203.6 L428.6 203.8 L431.9 204.0 L435.3 204.2 L438.7 204.3 L442.1 204.5 L445.4 204.6 L448.8 204.6 L452.2 204.7 L455.5 204.8 L458.9 204.8 L462.3 204.8 L465.7 204.9 L469.0 204.9 L472.4 204.9 L475.8 204.9 L479.1 204.9 L482.5 205.0 L485.9 205.0 L489.3 205.0 L492.6 205.0 L496.0 205.0"/>
+  <path class="rc-stroke-high" d="M24.0 205.0 L27.4 205.0 L30.7 205.0 L34.1 205.0 L37.5 205.0 L40.9 204.9 L44.2 204.9 L47.6 204.9 L51.0 204.9 L54.3 204.9 L57.7 204.8 L61.1 204.8 L64.5 204.8 L67.8 204.7 L71.2 204.6 L74.6 204.6 L77.9 204.5 L81.3 204.3 L84.7 204.2 L88.1 204.0 L91.4 203.8 L94.8 203.6 L98.2 203.4 L101.5 203.0 L104.9 202.7 L108.3 202.3 L111.7 201.8 L115.0 201.2 L118.4 200.6 L121.8 199.8 L125.1 199.0 L128.5 198.0 L131.9 197.0 L135.3 195.8 L138.6 194.4 L142.0 192.9 L145.4 191.2 L148.7 189.3 L152.1 187.2 L155.5 185.0 L158.9 182.5 L162.2 179.7 L165.6 176.8 L169.0 173.5 L172.3 170.1 L175.7 166.4 L179.1 162.4 L182.5 158.1 L185.8 153.7 L189.2 148.9 L192.6 144.0 L195.9 138.8 L199.3 133.4 L202.7 127.8 L206.1 122.0 L209.4 116.1 L212.8 110.1 L216.2 104.1 L219.5 97.9 L222.9 91.8 L226.3 85.8 L229.7 79.8 L233.0 73.9 L236.4 68.2 L239.8 62.8 L243.1 57.6 L246.5 52.7 L249.9 48.1 L253.3 44.0 L256.6 40.2 L260.0 37.0 L263.4 34.2 L266.7 32.0 L270.1 30.3 L273.5 29.1 L276.9 28.5 L280.2 28.5 L283.6 29.1 L287.0 30.3 L290.3 32.0 L293.7 34.2 L297.1 37.0 L300.5 40.2 L303.8 43.9 L307.2 48.1 L310.6 52.6 L313.9 57.5 L317.3 62.7 L320.7 68.2 L324.1 73.9 L327.4 79.7 L330.8 85.7 L334.2 91.8 L337.5 97.9 L340.9 104.0 L344.3 110.1 L347.7 116.1 L351.0 122.0 L354.4 127.7 L357.8 133.3 L361.1 138.7 L364.5 143.9 L367.9 148.9 L371.3 153.6 L374.6 158.1 L378.0 162.4 L381.4 166.3 L384.7 170.1 L388.1 173.5 L391.5 176.7 L394.9 179.7 L398.2 182.4 L401.6 184.9 L405.0 187.2 L408.3 189.3 L411.7 191.2 L415.1 192.9 L418.5 194.4 L421.8 195.7 L425.2 197.0 L428.6 198.0 L431.9 199.0 L435.3 199.8 L438.7 200.6 L442.1 201.2 L445.4 201.8 L448.8 202.3 L452.2 202.7 L455.5 203.0 L458.9 203.3 L462.3 203.6 L465.7 203.8 L469.0 204.0 L472.4 204.2 L475.8 204.3 L479.1 204.5 L482.5 204.6 L485.9 204.6 L489.3 204.7 L492.6 204.8 L496.0 204.8"/>
+  <line class="rc-mean" x1="241.4" y1="58" x2="241.4" y2="205"/>
+  <line class="rc-mean" x1="278.6" y1="58" x2="278.6" y2="205"/>
+</svg>
+    <div class="rfig-txt">
+      <div class="rlegend"><span class="lo"><i></i>低分组</span><span class="hi"><i></i>高分组</span><span class="ov"><i></i>重叠区域</span></div>
+      <div class="rstats">
+        <div class="rstat"><b>9%</b><span>r=0.30 时可解释的方差 r²</span></div>
+        <div class="rstat"><b>60%</b><span>随机任选两人，高分组偏好更高的概率</span></div>
+        <div class="rstat"><b>75%</b><span>两组偏好分布仍重叠的比例</span></div>
+      </div>
+      <p>把人格与音乐偏好的相关取一个对研究而言已不算低的 r=0.30：它只解释 9% 的方差，随机挑两个人，高分组胜过低分组的概率约 59.7%，两条分布仍有约四分之三叠在一起。换成 r=0.50，重叠也还有 56.4%。这就是“群体上有差异”与“个人上能判断”之间的距离。</p>
+    </div>
+  </div>
+
+  <div class="chain" role="list" aria-label="年度报告背后的四步推断链">
+    <div class="ch" role="listitem"><small>STEP 1</small><b>歌单与风格标签</b><span>平台把 Listening 归成曲风、情绪和场景</span></div>
+    <div class="ch" role="listitem"><small>STEP 2</small><b>音乐偏好维度</b><span>风格背后是四维或五维的偏好结构 [1][2]</span></div>
+    <div class="ch hot" role="listitem"><small>STEP 3</small><b>人格特质倾向</b><span>开放性与外向性关联相对稳定 [3][4]</span></div>
+    <div class="ch" role="listitem"><small>STEP 4</small><b>“你就是这种人”</b><span>从群体倾向跳到个体判词——问题出在这里</span></div>
+  </div>
+
+  <p>问题出在第四步。前三步做的是“平均而言”，第四步做的却是“对你而言”。从群体层面的相关系数，走到一个人的具体品味，中间并不是一段平滑的坡道，而是五道会漏掉信号的关口。</p>
+</div>
+
+<!-- ================= 第二章 ================= -->
+<div class="paper">
+  <div class="sec-head" id="ch2" data-nav="断层" style="margin-top:84px">
+    <div class="sec-k"><span class="sec-n">CHAPTER 02</span></div>
+    <h2>断层在哪里</h2>
+    <p class="sec-dek">每过一道关口，人格与歌单之间的信号就弱一层。</p>
+  </div>
+
+  <p class="lead">为什么“统计上成立”与“你身上成立”差那么远？因为音乐从来不只是人格的投影。下面五道断层里，只要有一道足够宽，年度报告的判词就会失准——而现实是五道同时存在。</p>
+
+  <figure class="fault-fig">
+    <svg class="faultchart" viewBox="0 0 852 150" role="img" aria-label="信号衰减示意：每经过一道关口，人格与歌单的关联都会变弱">
+  <line class="fc-base" x1="20" y1="128" x2="832" y2="128"/>
+  <path class="fc-step" d="M20 30 H172 V50 H330 V74 H486 V98 H642 V120 H832"/>
+  <g class="fc-dots">
+    <circle cx="96" cy="30" r="5"/><circle cx="251" cy="50" r="5"/><circle cx="408" cy="74" r="5"/><circle cx="564" cy="98" r="5"/><circle cx="737" cy="120" r="5"/>
+  </g>
+  <g class="fc-labs">
+    <text x="96" y="18" text-anchor="middle">功能</text>
+    <text x="251" y="38" text-anchor="middle">情境</text>
+    <text x="408" y="62" text-anchor="middle">身份</text>
+    <text x="564" y="86" text-anchor="middle">时间</text>
+    <text x="737" y="108" text-anchor="middle">测量</text>
+  </g>
+</svg>
+    <figcaption>示意：同一份人格倾向，经过功能、情境、身份、时间与测量五道关口后，能落到“喜欢的歌”上的可预测部分逐级变窄。</figcaption>
+  </figure>
+
+  <div class="faults">
+    <article class="fault">
+      <span class="f-n">01</span>
+      <div>
+        <h3>功能替代了风格</h3>
+        <p>人听音乐，首先是为了做一件事：调动情绪、维持心情、自我觉察、陪伴或社交。Schäfer 等人汇总出 <b>129 种音乐功能</b>，对 834 名受访者的数据降维后得到三个维度——唤醒与心情调节、自我觉察、社会联结，其中前两个比社交联结更重要 [7]。Lonsdale 与 North 也把<b>心情管理</b>列为听音乐的首要原因 [8]。</p>
+        <p>同一首歌可以被完全不同的人拿去完成不同任务：外向者用它助兴，内向者用它安放情绪；Chamorro-Premuzic 与 Furnham 发现，开放性与智力更偏向“理性—认知”式使用，神经质、内向与低尽责更偏向情绪调节式使用 [9]。风格只是工具箱上的标签，真正被追求的是功能 [6]。</p>
+      </div>
+    </article>
+    <article class="fault">
+      <span class="f-n">02</span>
+      <div>
+        <h3>情境比人更能预测当下听什么 <span class="tag">r10</span></h3>
+        <p>Greb、Steffens 与 Schlotz 用经验取样追踪了 <b>119 人、连续 10 天、每天 14 次</b>即时报告。结果很清楚：当下听什么，主要由情境特征决定，跨个体的一致差异只占较小部分，而功能在情境与选择之间起中介作用 [10]。同一份歌单，通勤时、失恋时、健身时被点开，代表的是三件不同的事。</p>
+      </div>
+    </article>
+    <article class="fault">
+      <span class="f-n">03</span>
+      <div>
+        <h3>音乐还被拿来“说我是谁” <span class="tag">r11</span></h3>
+        <p>Rentfrow 与 Gosling 的“Message in a ballad”研究发现，音乐是陌生人之间最常见的聊天话题，而且人们能仅凭对方的音乐偏好形成较为一致、也相对准确的印象 [11]。这意味着歌单里有一部分不是你“本来是谁”，而是你“希望被看成谁”。自我呈现、圈层归属与算法推荐合在一起，足以制造出与人格无关的品味反差。</p>
+      </div>
+    </article>
+    <article class="fault">
+      <span class="f-n">04</span>
+      <div>
+        <h3>年龄与重复曝光都在改写偏好 <span class="tag">r12–r13</span></h3>
+        <p>Holbrook 与 Schindler 分析流行音乐偏好时发现，对某一时期音乐的偏好呈倒 U 形，峰值大约落在人生的第 24 年，群体层面的拟合相关达到 0.84 [12]。Bonneville-Roussy 等人用超过 <b>25 万人</b>的样本发现，音乐的重要性随年龄下降，但偏好的五个维度跨年龄保持稳定；其中 Intense 与 Contemporary 随年龄下降，其余维度上升 [13]。再加上 Zajonc 早就证明的单纯曝光效应——反复听会单纯因为熟悉而更喜欢 [15]——你歌单里的很多“喜欢”，可能只是时间、电台和算法的沉积物。</p>
+      </div>
+    </article>
+    <article class="fault">
+      <span class="f-n">05</span>
+      <div>
+        <h3>风格标签太粗，测量方式太脆 <span class="tag">r14</span></h3>
+        <p>Siebrasse 与 Wald-Fuhrmann 调查了 2,086 名德国代表性样本，其中 1,749 名是五类曲风的乐迷：即便在同一曲风内部，也能分出 <b>4–6 种</b>品味类型 [14]。年度报告用几个曲风词概括一个人，等于把一张高清照片压成表情包；而“你最常听的三首歌”又高度依赖平台曲库、推荐流与循环播放，测量误差会进一步吞掉本就很小的相关。</p>
+      </div>
+    </article>
+  </div>
+
+  <p>五道断层叠在一起，共同的结论不是“音乐与人格无关”，而是：<b>把音乐当镜子，只能看到一张低分辨率、而且会随光线变化的倒影。</b>要获得更清晰的解释，得换一个提问方向。</p>
+</div>
+
+<section class="interlude il-navy" aria-label="间奏一">
+  <div class="il-art" aria-hidden="true">
+    <svg viewBox="0 0 560 360" preserveAspectRatio="xMidYMid slice">
+      <g class="il-rings" stroke-opacity=".55">
+        <circle cx="392" cy="180" r="58" stroke-width="2"/>
+        <circle cx="392" cy="180" r="94" stroke-width="1.6" stroke-opacity=".44"/>
+        <circle cx="392" cy="180" r="132" stroke-width="1.4" stroke-opacity=".34"/>
+        <circle cx="392" cy="180" r="172" stroke-width="1.2" stroke-opacity=".24"/>
+      </g>
+      <path class="il-wave-a" d="M0 250 C 110 214, 196 292, 306 246 S 462 202, 560 236"/>
+      <path class="il-wave-b" d="M0 286 C 120 250, 206 326, 328 280 S 484 244, 560 268" stroke-opacity=".8"/>
+      <circle class="il-dots" cx="392" cy="180" r="9"/>
+      <g class="il-stars"><circle cx="128" cy="84" r="3"/><circle cx="206" cy="128" r="2"/><circle cx="82" cy="168" r="2"/><circle cx="486" cy="76" r="2.5"/></g>
+    </svg>
+  </div>
+  <div class="il-in">
+    <span class="il-tag">INTERLUDE I — 播放键按下之前</span>
+    <p class="il-text">有时候，我点开一首歌，并不是因为那是我。<br>是因为<b>我需要成为</b>某一种人：<br>能安静下来的人，能不在乎的人，<br>能在深夜还愿意原谅自己的人。</p>
+  </div>
+</section>
+
+<!-- ================= 第三章 ================= -->
+<div class="paper">
+  <div class="sec-head" id="ch3" data-nav="为什么听" style="margin-top:78px">
+    <div class="sec-k"><span class="sec-n">CHAPTER 03</span></div>
+    <h2>换一个轴：从“谁在听”到“为什么听”</h2>
+    <p class="sec-dek">人格回答的是“倾向”，功能回答的是“此刻的需求”。</p>
+  </div>
+
+  <p class="lead">如果歌单不是可靠的人格测试，它又为什么总让我们觉得“这说的就是我”？因为音乐偏好真正敏感地记录的，不是你是哪一型人，而是你在什么时刻、需要音乐替你完成什么。</p>
+
+  <p>Schäfer 与 Sedlmeier 把音乐功能研究纳入“使用与满足”框架：人不是被动地接收声音，而是主动挑选能满足特定需求的音乐 [6]。Schäfer 等人的三维结构又指出，<b>唤醒与心情调节</b>以及<b>自我觉察</b>比社交联结更重要 [7]；Lonsdale 与 North 的调查里，心情管理同样排在第一位 [8]。这些结论听起来朴素，却改变了因果方向：不是“你的性格决定了你的歌”，而更接近“你带着当下的需要，去歌里取用对应的功能 [6][7][8][9]”。</p>
+
+  <p>Greenberg 等人用大样本的“音乐—情绪”研究进一步区分了两种听者：E 型听者偏爱低唤醒、偏负性、情绪细腻的音乐，用音乐陪伴情绪；S 型听者偏爱高唤醒、正性与高复杂度的音乐，用音乐强化愉悦和刺激 [5]。同样地，Nave 等人的“主动聆听”范式说明，当研究者让音乐真正响起来、而不是问“你喜不喜欢某个类型”时，偏好与人格的关系才更可测量 [3]。</p>
+
+  <div class="axis-compare" role="group" aria-label="两个解释轴的对比">
+    <div class="ax old">
+      <small>问法 A · 年度报告</small>
+      <h3>“这是哪种人听的歌？”</h3>
+      <p>把风格当作身份的标签。相关弱、断点多，容易把群体倾向误读为个人判词，也解释不了同一个人为什么在不同时刻点开完全不同的歌。</p>
+    </div>
+    <div class="ax new">
+      <small>问法 B · 换一个轴</small>
+      <h3>“这个人此刻为什么听？”</h3>
+      <p>把音乐当作完成某件事的工具：调动或安放情绪、自我觉察、陪伴、社交、表达身份 [6][7][8][9][14]。反差在这里不是噪音，而是需求变化的信号。</p>
+    </div>
+  </div>
+
+  <p>“为什么听”这个轴的好处是，它天然接受反差。一个平时只听说唱的人，在加班的深夜点开钢琴曲，不是人设崩塌，而是功能切换：白天需要能量和群体认同，夜里需要低唤醒的自我觉察。同一份人格底色，完全可以在不同情境里长出看似矛盾的播放记录 [10][14]。</p>
+</div>
+
+<section class="interlude il-coral" aria-label="间奏二">
+  <div class="il-art" aria-hidden="true">
+    <svg viewBox="0 0 560 360" preserveAspectRatio="xMidYMid slice">
+      <g class="il-wave-a" stroke-width="2.2" stroke-linecap="round">
+        <path d="M-20 110 C 90 40, 170 170, 270 100 S 440 50, 580 120" stroke-opacity=".82"/>
+        <path d="M-20 180 C 100 110, 190 236, 300 168 S 450 128, 580 186" stroke-opacity=".55"/>
+        <path d="M-20 250 C 110 182, 200 300, 320 238 S 460 198, 580 252" stroke-opacity=".36"/>
+      </g>
+      <g class="il-dots">
+        <circle cx="270" cy="100" r="5"/><circle cx="150" cy="92" r="4"/><circle cx="416" cy="86" r="4"/>
+        <circle cx="300" cy="168" r="4" opacity=".8"/><circle cx="458" cy="170" r="3" opacity=".7"/>
+      </g>
+    </svg>
+  </div>
+  <div class="il-in">
+    <span class="il-tag">INTERLUDE II — 反差</span>
+    <p class="il-text">白天我把鼓点开到最大，<br>让身体替我回答“我很好”。<br>凌晨三点，一首只弹错一个音的钢琴，<br><b>才让我承认</b>：我其实有一点累。</p>
+  </div>
+</section>
+
+<!-- ================= 第四章 ================= -->
+<div class="paper">
+  <div class="sec-head" id="ch4" data-nav="机制" style="margin-top:78px">
+    <div class="sec-k"><span class="sec-n">CHAPTER 04</span></div>
+    <h2>工具如何起作用：音乐的调节机制</h2>
+    <p class="sec-dek">音乐不是一种药，而是一套可以分别调节参数的体验。</p>
+  </div>
+
+  <p class="lead">把音乐放回“工具”的位置，疗愈就不再是一个含糊的比喻。节奏、调式、音色、空间、预期和情境，各自作用于不同的生理与心理环节。下面这台实验台把其中几个参数交到你手上——一边听，一边读这一章。</p>
+</div>
+
+<div class="studio-band">
+<div class="paper">
+  <section class="wide lab" id="lab" aria-label="声音合成实验台">
+    <div class="lab-head">
+      <div>
+        <h3>声音合成实验台</h3>
+        <p>全部声音由浏览器现场合成，没有音频文件。选一个情绪预设，或自己拖动参数，听机制如何改变感受。</p>
+      </div>
+      <span class="lab-badge" id="labBadge"><i></i>LIVE · 本地合成</span>
+    </div>
+    <div class="lab-body">
+      <div class="lab-stage">
+        <canvas id="labCanvas" aria-hidden="true"></canvas>
+        <div class="lab-hud">
+          <div><span class="hud-key">CURRENT CHORD</span><span class="hud-chord" id="hudChord">Cmaj7</span></div>
+          <div class="hud-bpm"><span id="hudBpm">72 BPM</span><br><span id="hudScale">大调 · 低通 1200 Hz</span></div>
+        </div>
+        <div class="lab-stage-bar">
+          <button class="lab-play" id="labPlay" type="button" aria-label="播放或暂停实验台" aria-pressed="false">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7Z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
+          </button>
+          <div class="lab-hint" id="labHint"><b>点击播放</b>，再拖动右侧参数；所有改变即时可听。</div>
+        </div>
+      </div>
+      <div class="lab-ctl">
+        <div class="lab-presets" role="group" aria-label="情绪预设">
+          <button class="preset" type="button" data-p="calm" aria-pressed="true">安抚<small>CALM</small></button>
+          <button class="preset" type="button" data-p="lift" aria-pressed="false">振作<small>LIFT</small></button>
+          <button class="preset" type="button" data-p="hold" aria-pressed="false">陪伴<small>HOLD</small></button>
+          <button class="preset" type="button" data-p="vent" aria-pressed="false">宣泄<small>VENT</small></button>
+        </div>
+        <div class="lab-row">
+          <div class="lab-field">
+            <div class="lf-top"><label for="fScale">调式</label></div>
+            <select id="fScale">
+              <option value="major">大调 · 明亮开阔</option>
+              <option value="minor">小调 · 内敛忧郁</option>
+              <option value="pentatonic">五声 · 温柔东方</option>
+              <option value="dorian">多利亚 · 悬浮希望</option>
+            </select>
+          </div>
+          <div class="lab-field">
+            <div class="lf-top"><label for="fBpm">速度</label><output id="oBpm" for="fBpm">72 BPM</output></div>
+            <input id="fBpm" type="range" min="50" max="140" step="1" value="72" data-c="amber">
+          </div>
+          <div class="lab-field">
+            <div class="lf-top"><label for="fMotif">旋律型</label></div>
+            <select id="fMotif">
+              <option value="tide">潮汐 · 慢拍呼吸</option>
+              <option value="arc">晨光 · 上行再回落</option>
+              <option value="drift">星屑 · 切分闪烁</option>
+              <option value="random">即兴 · 随机取音</option>
+              <option value="none">只听和声</option>
+            </select>
+          </div>
+          <div class="lab-field">
+            <div class="lf-top"><label for="fRhythm">钟声密度</label><output id="oRhythm" for="fRhythm">45%</output></div>
+            <input id="fRhythm" type="range" min="0" max="100" step="1" value="45" data-c="mint">
+          </div>
+          <div class="lab-field">
+            <div class="lf-top"><label for="fBright">亮度（低通）</label><output id="oBright" for="fBright">1200 Hz</output></div>
+            <input id="fBright" type="range" min="300" max="4000" step="50" value="1200" data-c="cobalt">
+          </div>
+          <div class="lab-field">
+            <div class="lf-top"><label for="fReverb">混响</label><output id="oReverb" for="fReverb">60%</output></div>
+            <input id="fReverb" type="range" min="0" max="100" step="1" value="60" data-c="coral">
+          </div>
+        </div>
+        <div class="lab-toggles" role="group" aria-label="音色开关">
+          <label class="tgl"><input type="checkbox" id="fPad" checked><span class="dot"></span>低音铺底</label>
+          <label class="tgl"><input type="checkbox" id="fBells" checked><span class="dot"></span>钟声旋律</label>
+          <label class="tgl"><input type="checkbox" id="fAir" checked><span class="dot"></span>空气噪声</label>
+        </div>
+      </div>
+    </div>
+    <div class="lab-note">
+      <p><b>听什么：</b>速度主要改变唤醒与身体节律 [20]；大调与小调改变的是文化期待的“色彩”；亮度像把幕布拉近或拉远；混响制造空间与距离感。预设只是起点——试着只把速度从 60 拖到 130，或只把混响从 20 拖到 90，感受同一条旋律怎么换了意思。</p>
+      <p class="recipe"><b>三步调出好听的旋律：</b>① 先点<b>安抚</b>或<b>陪伴</b>；② 旋律型选<b>潮汐</b>或<b>晨光</b>——音符会按 8 拍乐句落在当前和弦上，不再随机乱跳；③ 速度放在 64–96 BPM、混响 55–75%、亮度 900–1600 Hz，再把钟声密度推到 80% 以上听到完整乐句。密度为 0 时只剩主音，适合当背景；选“即兴”才会回到随机取音，“只听和声”则关闭钟声。</p>
+    </div>
+  </section>
+</div>
+</div>
+
+<div class="paper">
+  <h3>音乐在身体里做了什么</h3>
+  <div class="mech">
+    <div class="m-item">
+      <h3><small>01 · AROUSAL</small>节奏与生理唤醒</h3>
+      <p>Bernardi、Porta 与 Sleight 让 24 名健康受试者听六种风格的音乐并同步记录呼吸、血压与心率：快节奏音乐让通气量、血压和心率上升；音乐一旦暂停，这些指标又下降到基线以下；音乐训练者反应更敏感 [20]。音乐首先是一根“唤醒调节杆”，这也是为什么它常被用来振作或放松 [8]。</p>
+    </div>
+    <div class="m-item">
+      <h3><small>02 · REWARD</small>预期与多巴胺</h3>
+      <p>Salimpoor 等人结合 PET 与 fMRI 发现，聆听能引发强烈愉悦的音乐时，纹状体会释放多巴胺，且在<b>期待</b>阶段尾状核更活跃、在<b>情绪峰值</b>阶段伏隔核更活跃 [19]。这意味着“好听”不只来自此刻的声音，也来自大脑对下一秒的预测与奖赏。</p>
+    </div>
+    <div class="m-item">
+      <h3><small>03 · AESTHETIC</small>安全情境与情绪演练</h3>
+      <p>Sachs、Damasio 与 Habibi 提出，音乐之所以能带来愉悦，即便它引发的是悲伤，也因为它发生在非威胁、审美性的心理框架里：情绪被唤起，但人并未真的处于危险中，于是可以安全地体验、命名与消化情绪 [18]。这解释了为什么“难过时听伤感的歌”既能更难过，也能更被安慰。</p>
+    </div>
+    <div class="m-item">
+      <h3><small>04 · INDIVIDUAL</small>共情、沉浸与反刍</h3>
+      <p>Taruffi 与 Koelsch 调查了 772 名听众听悲伤音乐的原因，归纳出想象、情绪调节、共情与“与现实无关”四种奖赏；高共情、情绪稳定性较低的人更容易被悲伤音乐吸引，怀旧是最常被提到的体验 [16]。Garrido 与 Schubert 进一步指出，音乐吸收倾向与音乐共情会影响人如何沉入悲伤音乐 [17]。同一首歌，对某些人是宣泄，对另一些人却可能变成反刍的燃料。</p>
+    </div>
+    <div class="m-item">
+      <h3><small>05 · STRESS</small>压力、应激与临床</h3>
+      <p>Finn 与 Fancourt 的综述发现，皮质醇是最常被测量的压力指标，约一半的临床研究显示音乐能降低应激，音乐还存在降低血糖的报告；效应并不依赖曲风、自选与否或时长，但这些研究多数使用古典音乐，整体仍属于发展中的证据 [21]。</p>
+    </div>
+  </div>
+  <p>把这些机制放到一起看，音乐起作用的方式更像“一套可调参数的体验装置”：节奏管唤醒，预测管奖赏，审美框架管安全感，个体差异管同一段声音最后被体验成安慰还是反刍，而情境决定这一切是否发生。接下来要问的是：这套装置在真实的临床结局上，究竟能推到多远？</p>
+</div>
+
+<section class="interlude il-cobalt" aria-label="间奏三">
+  <div class="il-art" aria-hidden="true">
+    <svg viewBox="0 0 560 360" preserveAspectRatio="xMidYMid slice">
+      <g class="il-rings" stroke-width="2">
+        <circle cx="410" cy="180" r="38" stroke-opacity=".9"/>
+        <circle cx="410" cy="180" r="76" stroke-opacity=".62"/>
+        <circle cx="410" cy="180" r="116" stroke-opacity=".42"/>
+        <circle cx="410" cy="180" r="160" stroke-opacity=".26"/>
+      </g>
+      <g class="il-wave-b" stroke-linecap="round">
+        <path d="M20 210 C 90 160, 150 260, 220 210 S 350 170, 410 180"/>
+        <path d="M20 250 C 100 200, 160 300, 240 250 S 360 212, 410 214" stroke-opacity=".6"/>
+      </g>
+    </svg>
+  </div>
+  <div class="il-in">
+    <span class="il-tag">INTERLUDE III — 被接住的那几秒</span>
+    <p class="il-text">副歌没有回答我的问题。<br>它只是让问题<b>停了一会儿</b>。<br>在所有说不出口的时刻里，<br>有一段声音替我把那口气，慢慢吐完。</p>
+  </div>
+</section>
+
+<!-- ================= 第五章 ================= -->
+<div class="paper">
+  <div class="sec-head" id="ch5" data-nav="证据" style="margin-top:78px">
+    <div class="sec-k"><span class="sec-n">CHAPTER 05</span></div>
+    <h2>证据的分层与边界</h2>
+    <p class="sec-dek">同一个“音乐疗愈”，在不同结局上的证据硬度差别极大。</p>
+  </div>
+
+  <p class="lead">“听音乐有用”是一句正确到没什么信息量的话。真正值得问的是：对什么问题有用、效应多大、由什么人用、能维持多久。下面按结局把主要证据摊开。</p>
+
+  <div class="evidence">
+    <div class="ev-key">
+      <span><i class="ev-dot d-strong"></i>证据相对扎实</span>
+      <span><i class="ev-dot d-mid"></i>有效但边界清楚</span>
+      <span><i class="ev-dot d-weak"></i>证据弱或近于不成立</span>
+      <span>效应量为元分析合并值，具体口径见对应文献。</span>
+    </div>
+    <article class="ev">
+      <div><h3>围手术期疼痛与焦虑</h3><span class="ev-cert"><i class="ev-dot d-mid"></i>有效，但多为单次干预</span></div>
+      <div>
+        <p>Lee 的系统综述纳入 97 项 RCT，覆盖 0–10 分疼痛量表、其他疼痛、痛苦、麻醉与镇痛药用量、心率与血压等结局 [22]；Hole 等人在《柳叶刀》汇总 73 项 RCT，覆盖疼痛、焦虑、镇痛与满意度 [23]。</p>
+        <p class="ev-res">疼痛 MD <b>−1.13</b>、其他疼痛 SMD <b>−0.39</b>、痛苦 MD <b>−10.83</b>；镇痛药用量（阿片类 −0.24、非阿片类 −0.54）与生命体征降幅有限 [22]。Hole：疼痛 SMD <b>−0.77</b>、焦虑 −0.68、镇痛 −0.37、满意度 +1.09，住院时长无差异；选择与时机影响很小，全麻下也有效 [23]。</p>
+      </div>
+    </article>
+    <article class="ev">
+      <div><h3>术前焦虑（预录音乐）</h3><span class="ev-cert"><i class="ev-dot d-strong"></i>证据相对扎实，限于术前短时焦虑</span></div>
+      <div>
+        <p>Cochrane 综述 26 项试验、2,051 名受试者，全部为预录音乐聆听；并区分了“音乐医学”（由医护人员使用预录音乐）与“音乐治疗”（由治疗师实施的个体化干预）[24]。</p>
+        <p class="ev-res">与常规照护相比，焦虑评分多降 <b>5.72 分</b>（95% CI −7.27 至 −4.17）[24]。</p>
+      </div>
+    </article>
+    <article class="ev">
+      <div><h3>压力与皮质醇</h3><span class="ev-cert"><i class="ev-dot d-mid"></i>方向一致，整体仍在发展中</span></div>
+      <div>
+        <p>Finn 与 Fancourt 的叙述性综述梳理应激研究，皮质醇是最常见指标；约一半临床研究显示音乐可降低应激，另有降低血糖的报告 [21]。</p>
+        <p class="ev-res">效应不依赖曲风、自选与否或时长；多数研究使用古典音乐，研究质量与场景多样。</p>
+      </div>
+    </article>
+    <article class="ev">
+      <div><h3>睡眠质量（失眠人群）</h3><span class="ev-cert"><i class="ev-dot d-strong"></i>中等把握，短期为主</span></div>
+      <div>
+        <p>Cochrane 综述 13 项研究、1,007 名参与者；其中 10 项、708 人纳入 PSQI 分析 [25]。</p>
+        <p class="ev-res">PSQI 平均降低 <b>2.79 分</b>（95% CI −3.86 至 −1.72），约一个标准差；证据把握度<b>中等</b>；干预为每天 25–60 分钟、持续 3 天到 3 个月，未见不良事件 [25]。</p>
+      </div>
+    </article>
+    <article class="ev">
+      <div><h3>抑郁与痴呆相关症状</h3><span class="ev-cert"><i class="ev-dot d-weak"></i>抑郁有小效应，行为与焦虑证据弱</span></div>
+      <div>
+        <p>Cochrane 综述 30 项研究、1,720 名受试者，要求至少 5 次音乐治疗；同时报告抑郁、行为与焦虑结局 [27]。</p>
+        <p class="ev-res">抑郁 SMD <b>−0.23</b>（−0.42 至 −0.04，中等把握）；行为症状把握度<b>低</b>，焦虑把握度<b>很低</b>；缺乏长期随访 [27]。不能替代药物与心理治疗。</p>
+      </div>
+    </article>
+    <article class="ev">
+      <div><h3>严重精神障碍（精神分裂症等）</h3><span class="ev-cert"><i class="ev-dot d-mid"></i>短期中等质量证据</span></div>
+      <div>
+        <p>Cochrane 综述 9 项研究、421 名参与者，音乐治疗加常规治疗对比常规治疗 [26]。</p>
+        <p class="ev-res">临床医生评估 SMD <b>−0.98</b>（n=219），患者自评 −0.85（n=142），生活质量无显著差异（0.32）[26]。需要治疗师参与的个体化干预。</p>
+      </div>
+    </article>
+    <article class="ev">
+      <div><h3>中风后步态</h3><span class="ev-cert"><i class="ev-dot d-mid"></i>方向积极，效应量中等</span></div>
+      <div>
+        <p>Cochrane 综述 29 项试验、775 名参与者，评估节奏性听觉刺激（RAS）等干预 [28]。</p>
+        <p class="ev-res">步速平均提高 <b>11.34 米/分钟</b>（95% CI 8.40–14.28；9 项试验、268 人）；仍需更多高质量 RCT [28]。</p>
+      </div>
+    </article>
+    <article class="ev">
+      <div><h3>帕金森病步态与运动</h3><span class="ev-cert"><i class="ev-dot d-mid"></i>有效，研究异质性较大</span></div>
+      <div>
+        <p>Ye 等人系统综述与元分析纳入 18 项研究、774 名参与者 [29]。</p>
+        <p class="ev-res">步幅、步态、UPDRS 与生活质量均有改善，干预时长从 1 到 26 个月不等 [29]。</p>
+      </div>
+    </article>
+    <article class="ev">
+      <div><h3>认知提升（“莫扎特效应”）</h3><span class="ev-cert"><i class="ev-dot d-weak"></i>证据弱或近于不成立</span></div>
+      <div>
+        <p>Pietschnig 等的元分析指出效应极小且受发表偏倚影响 [30]；Oberleiter 与 Pietschnig 进一步用低统计功效与偏倚视角复核 [31]。</p>
+        <p class="ev-res">校正后效应近乎消失；小样本研究的表观效应可由低功效与杠杆点解释（k=8，N=207，g 约 0.09–0.43 且不显著）[31]。不要把“听古典乐变聪明”当作结论。</p>
+      </div>
+    </article>
+  </div>
+
+  <p>三个结论可以带走。第一，<b>短时情绪与应激结局的证据最稳</b>，尤其是术前焦虑与睡眠，效应量谈不上惊人，但方向一致 [24][25]。第二，<b>疼痛与药物用量是两回事</b>：音乐能降低疼痛与痛苦评分，但对阿片类用量的影响很小，不要指望它替代镇痛 [22][23]。第三，<b>“音乐能改变人格、让人变聪明”几乎没有可靠证据</b>：莫扎特效应的表观效应可以被低功效与偏倚解释 [30][31]；而哪些稳定或暂时的人格特质会调节疗愈效果，目前仅有 8 项研究的范围综述，远未到定论 [32]。</p>
+</div>
+
+<!-- ================= 第六章 ================= -->
+<div class="paper">
+  <div class="sec-head" id="ch6" data-nav="怎么用" style="margin-top:84px">
+    <div class="sec-k"><span class="sec-n">CHAPTER 06</span></div>
+    <h2>一份可执行的使用说明</h2>
+    <p class="sec-dek">把音乐当工具用：选对场景、控制剂量、留好边界。</p>
+  </div>
+
+  <p class="lead">如果歌单不是人格测试，而音乐又是可调的工具，那么实用的态度就很清楚：别用歌单定义自己，用音乐处理具体的事。下面六条，按“先做什么、再注意什么”排列。</p>
+
+  <div class="steps">
+    <div class="step">
+      <span class="s-n">01</span>
+      <div>
+        <h3>先定目标，再挑参数</h3>
+        <p>想放松，优先降唤醒：60–80 BPM、低亮度、少歌词、稳定节奏；想振作，提高节奏与低频驱动；想专注，选中等唤醒、低歌词变化、可预测的结构 [8][20]。不需要迷信某一种曲风，先想清楚要完成什么功能 [6][7]。</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="s-n">02</span>
+      <div>
+        <h3>分清宣泄与反刍</h3>
+        <p>悲伤音乐可以是一种安全的情感演练，帮人命名与消化情绪 [16][18]；但如果你发现自己反复沉入同一种低落、听完更疲惫，那可能是反刍而非宣泄。高音乐吸收与高共情的人更容易深陷 [17]——可以换成歌词更少、节奏更稳、亮度更亮的音乐，把“体验情绪”改成“调节唤醒”。</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="s-n">03</span>
+      <div>
+        <h3>睡眠：固定时段、低音量、持续数天</h3>
+        <p>现有证据来自失眠人群：每天 25–60 分钟、持续 3 天到 3 个月，PSQI 平均改善约 2.79 分，把握度中等 [25]。把它当作睡前惯例的一部分，而不是追求某一首“催眠神曲”；若失眠持续或影响白天功能，仍应就医。</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="s-n">04</span>
+      <div>
+        <h3>医疗场景：提前问，放低期待</h3>
+        <p>术前预录音乐对焦虑有较稳定的改善 [24]，对疼痛与痛苦也有小到中等作用 [22][23]；但对阿片类用量与住院时长影响有限 [22][23]。可以提前询问医院是否允许带耳机与播放设备；涉及抑郁、精神分裂症、痴呆等临床问题，应把音乐治疗作为专业人员实施的辅助手段，而不是替代治疗 [26][27]。</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="s-n">05</span>
+      <div>
+        <h3>康复：利用节奏，但别自行停掉治疗</h3>
+        <p>节奏性听觉刺激对中风后步速与帕金森病步态有积极证据 [28][29]，但它通常作为康复训练的一部分，由治疗师或训练方案安排。把它当成训练时的节拍器，而不是“听歌就能走稳”。</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="s-n">06</span>
+      <div>
+        <h3>保护耳朵，是使用说明的第一行</h3>
+        <p>音乐疗愈的前提是还能听见。世界卫生组织指出，不安全聆听（音量过大、时间过长）会增加噪声性听力损失风险，全球超过 10 亿年轻人面临这一风险 [33]。再好的调节机制，也不值得用永久性听力损伤来换。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="logbox">
+    <h3>一周小实验：用记录替代“测试”</h3>
+    <table>
+      <thead><tr><th>场景</th><th>选曲规则</th><th>记录什么</th></tr></thead>
+      <tbody>
+        <tr><td>早晨启动</td><td>中等唤醒、节奏稳定、低歌词密度</td><td>出门前的清醒感与情绪（1–5 分）</td></tr>
+        <tr><td>工作/学习</td><td>低变化、可预测、无人声或外语人声</td><td>走神次数、完成任务的时间</td></tr>
+        <tr><td>情绪低落</td><td>先共情 10 分钟，再切到节奏更稳的内容</td><td>听完后是“被理解”还是“更沉”</td></tr>
+        <tr><td>睡前</td><td>60–80 BPM、低亮度、低音量，固定 25–40 分钟</td><td>入睡时间、夜醒次数、次日精神</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>这份记录不会告诉你“你是哪种人格”，但它会告诉你：在什么时刻，哪种声音配置真的帮到了你。这比任何年度报告都更接近音乐与人的真实关系。</p>
+
+  <div class="end-note">
+    <p>年度报告只看见了你按下的播放键；真正决定听什么的，是你此刻想要成为谁，或者，只想被谁陪着。<br><b>镜子照见的是过去，工具服务的是此刻。</b></p>
+    <span class="end-sign">LIGHTBOX · MUSIC &amp; MIND · END</span>
+  </div>
+
+</div>
+
+<section class="refs-band" id="refs" aria-label="参考文献">
+<div class="paper">
+  <div class="refs-head"><h2>参考文献</h2><span>REFERENCES · 33</span></div>
+  <ol class="refs">
+      <li id="r1"><span class="rn">1</span>Rentfrow, P. J., &amp; Gosling, S. D. (2003). The do re mi's of everyday life: The structure and personality correlates of music preferences. <i>Journal of Personality and Social Psychology</i>, 84(6), 1236–1256. <a href="https://doi.org/10.1037/0022-3514.84.6.1236">doi:10.1037/0022-3514.84.6.1236</a></li>
+      <li id="r2"><span class="rn">2</span>Rentfrow, P. J., Goldberg, L. R., &amp; Levitin, D. J. (2011). The structure of musical preferences: A five-factor model. <i>Journal of Personality and Social Psychology</i>, 100(6), 1139–1157. <a href="https://doi.org/10.1037/a0022406">doi:10.1037/a0022406</a></li>
+      <li id="r3"><span class="rn">3</span>Nave, G., Minxha, J., Greenberg, D. M., Kosinski, M., Stillwell, D., &amp; Rentfrow, P. J. (2018). Musical preferences predict personality: Evidence from active listening and Facebook likes. <i>Psychological Science</i>, 29(7), 1145–1158. <a href="https://doi.org/10.1177/0956797618761659">doi:10.1177/0956797618761659</a></li>
+      <li id="r4"><span class="rn">4</span>Schäfer, T., &amp; Mehlhorn, C. (2017). Can personality traits predict musical style preferences? A meta-analysis. <i>Personality and Individual Differences</i>, 116, 265–273. <a href="https://doi.org/10.1016/j.paid.2017.04.061">doi:10.1016/j.paid.2017.04.061</a></li>
+      <li id="r5"><span class="rn">5</span>Greenberg, D. M., Baron-Cohen, S., Stillwell, D. J., Kosinski, M., &amp; Rentfrow, P. J. (2015). Musical preferences are linked to cognitive styles. <i>PLoS ONE</i>, 10(7), e0131151. <a href="https://doi.org/10.1371/journal.pone.0131151">doi:10.1371/journal.pone.0131151</a></li>
+      <li id="r6"><span class="rn">6</span>Schäfer, T., &amp; Sedlmeier, P. (2009). From the functions of music to music preference. <i>Psychology of Music</i>, 37(3), 279–300. <a href="https://doi.org/10.1177/0305735608097247">doi:10.1177/0305735608097247</a></li>
+      <li id="r7"><span class="rn">7</span>Schäfer, T., Sedlmeier, P., Städtler, C., &amp; Huron, D. (2013). The psychological functions of music listening. <i>Frontiers in Psychology</i>, 4, 511. <a href="https://doi.org/10.3389/fpsyg.2013.00511">doi:10.3389/fpsyg.2013.00511</a></li>
+      <li id="r8"><span class="rn">8</span>Lonsdale, A. J., &amp; North, A. C. (2011). Why do we listen to music? A uses and gratifications analysis. <i>British Journal of Psychology</i>, 102(1), 108–134. <a href="https://doi.org/10.1348/000712610X506831">doi:10.1348/000712610X506831</a></li>
+      <li id="r9"><span class="rn">9</span>Chamorro-Premuzic, T., &amp; Furnham, A. (2007). Personality and music: Can traits explain how people use music in everyday life? <i>British Journal of Psychology</i>, 98(2), 175–185. <a href="https://doi.org/10.1348/000712606X111177">doi:10.1348/000712606X111177</a></li>
+      <li id="r10"><span class="rn">10</span>Greb, F., Steffens, J., &amp; Schlotz, W. (2019). Modeling music-selection behavior in everyday life: A multilevel statistical learning approach and mediation analysis of experience sampling data. <i>Frontiers in Psychology</i>, 10, 390. <a href="https://doi.org/10.3389/fpsyg.2019.00390">doi:10.3389/fpsyg.2019.00390</a></li>
+      <li id="r11"><span class="rn">11</span>Rentfrow, P. J., &amp; Gosling, S. D. (2006). Message in a ballad: The role of music preferences in interpersonal perception. <i>Psychological Science</i>, 17(3), 236–242. <a href="https://doi.org/10.1111/j.1467-9280.2006.01691.x">doi:10.1111/j.1467-9280.2006.01691.x</a></li>
+      <li id="r12"><span class="rn">12</span>Holbrook, M. B., &amp; Schindler, R. M. (1989). Some exploratory findings on the development of musical tastes. <i>Journal of Consumer Research</i>, 16(1), 119–124. <a href="https://doi.org/10.1086/209200">doi:10.1086/209200</a></li>
+      <li id="r13"><span class="rn">13</span>Bonneville-Roussy, A., Rentfrow, P. J., Xu, M. K., &amp; Potter, J. (2013). Music through the ages: Trends in musical engagement and preferences from adolescence through middle adulthood. <i>Journal of Personality and Social Psychology</i>, 105(4), 703–717. <a href="https://doi.org/10.1037/a0033770">doi:10.1037/a0033770</a></li>
+      <li id="r14"><span class="rn">14</span>Siebrasse, A., &amp; Wald-Fuhrmann, M. (2023). You don't know a person('s taste) when you only know which genre they like: Taste differences within five popular music genres based on sub-genres and sub-styles. <i>Frontiers in Psychology</i>, 14, 1062146. <a href="https://doi.org/10.3389/fpsyg.2023.1062146">doi:10.3389/fpsyg.2023.1062146</a></li>
+      <li id="r15"><span class="rn">15</span>Zajonc, R. B. (1968). Attitudinal effects of mere exposure. <i>Journal of Personality and Social Psychology</i>, 9(2, Pt. 2), 1–27. <a href="https://doi.org/10.1037/h0025848">doi:10.1037/h0025848</a></li>
+      <li id="r16"><span class="rn">16</span>Taruffi, L., &amp; Koelsch, S. (2014). The paradox of music-evoked sadness: An online survey. <i>PLoS ONE</i>, 9(10), e110490. <a href="https://doi.org/10.1371/journal.pone.0110490">doi:10.1371/journal.pone.0110490</a></li>
+      <li id="r17"><span class="rn">17</span>Garrido, S., &amp; Schubert, E. (2011). Individual differences in the enjoyment of negative emotion in music: A literature review and experiment. <i>Music Perception</i>, 28(3), 279–296. <a href="https://doi.org/10.1525/mp.2011.28.3.279">doi:10.1525/mp.2011.28.3.279</a></li>
+      <li id="r18"><span class="rn">18</span>Sachs, M. E., Damasio, A., &amp; Habibi, A. (2015). The pleasures of sad music: A systematic review. <i>Frontiers in Human Neuroscience</i>, 9, 404. <a href="https://doi.org/10.3389/fnhum.2015.00404">doi:10.3389/fnhum.2015.00404</a></li>
+      <li id="r19"><span class="rn">19</span>Salimpoor, V. N., Benovoy, M., Larcher, K., Dagher, A., &amp; Zatorre, R. J. (2011). Anatomically distinct dopamine release during anticipation and experience of peak emotion to music. <i>Nature Neuroscience</i>, 14(2), 257–262. <a href="https://doi.org/10.1038/nn.2726">doi:10.1038/nn.2726</a></li>
+      <li id="r20"><span class="rn">20</span>Bernardi, L., Porta, C., &amp; Sleight, P. (2006). Cardiovascular, cerebrovascular, and respiratory changes induced by different types of music in musicians and non-musicians: The importance of silence. <i>Heart</i>, 92(4), 445–452. <a href="https://doi.org/10.1136/hrt.2005.064600">doi:10.1136/hrt.2005.064600</a></li>
+      <li id="r21"><span class="rn">21</span>Finn, S., &amp; Fancourt, D. (2018). The biological impact of listening to music in clinical and nonclinical settings: A systematic review. <i>Progress in Brain Research</i>, 237, 173–200. <a href="https://doi.org/10.1016/bs.pbr.2018.03.007">doi:10.1016/bs.pbr.2018.03.007</a></li>
+      <li id="r22"><span class="rn">22</span>Lee, J. H. (2016). The effects of music on pain: A meta-analysis. <i>Journal of Music Therapy</i>, 53(4), 430–477. <a href="https://doi.org/10.1093/jmt/thw012">doi:10.1093/jmt/thw012</a></li>
+      <li id="r23"><span class="rn">23</span>Hole, J., Hirsch, M., Ball, E., &amp; Meads, C. (2015). Music as an aid for postoperative recovery in adults: A systematic review and meta-analysis. <i>The Lancet</i>, 386(10004), 1659–1671. <a href="https://doi.org/10.1016/S0140-6736(15)60169-6">doi:10.1016/S0140-6736(15)60169-6</a></li>
+      <li id="r24"><span class="rn">24</span>Bradt, J., Dileo, C., &amp; Shim, M. (2013). Music interventions for preoperative anxiety. <i>Cochrane Database of Systematic Reviews</i>, 2013(6), CD006908. <a href="https://doi.org/10.1002/14651858.CD006908.pub2">doi:10.1002/14651858.CD006908.pub2</a></li>
+      <li id="r25"><span class="rn">25</span>Jespersen, K. V., Pando-Naude, V., Koenig, J., Jennum, P., &amp; Vuust, P. (2022). Listening to music for insomnia in adults. <i>Cochrane Database of Systematic Reviews</i>, 2022(8), CD010459. <a href="https://doi.org/10.1002/14651858.CD010459.pub3">doi:10.1002/14651858.CD010459.pub3</a></li>
+      <li id="r26"><span class="rn">26</span>Aalbers, S., Fusar-Poli, L., Freeman, R. E., et al. (2017). Music therapy for depression. <i>Cochrane Database of Systematic Reviews</i>, 2017(11), CD004517. <a href="https://doi.org/10.1002/14651858.CD004517.pub3">doi:10.1002/14651858.CD004517.pub3</a></li>
+      <li id="r27"><span class="rn">27</span>van der Steen, J. T., van der Wouden, J. C., Methley, A. M., Smaling, H. J. A., Vink, A. C., &amp; Bruinsma, M. S. (2025). Music-based therapeutic interventions for people with dementia. <i>Cochrane Database of Systematic Reviews</i>, 2025(3), CD003477. <a href="https://doi.org/10.1002/14651858.CD003477.pub5">doi:10.1002/14651858.CD003477.pub5</a></li>
+      <li id="r28"><span class="rn">28</span>Magee, W. L., Clark, I., Tamplin, J., &amp; Bradt, J. (2017). Music interventions for acquired brain injury. <i>Cochrane Database of Systematic Reviews</i>, 2017(1), CD006787. <a href="https://doi.org/10.1002/14651858.CD006787.pub3">doi:10.1002/14651858.CD006787.pub3</a></li>
+      <li id="r29"><span class="rn">29</span>Ye, X., Li, L., He, R., Jia, Y., &amp; Poon, W. (2022). Rhythmic auditory stimulation promotes gait recovery in Parkinson's patients: A systematic review and meta-analysis. <i>Frontiers in Neurology</i>, 13, 940419. <a href="https://doi.org/10.3389/fneur.2022.940419">doi:10.3389/fneur.2022.940419</a></li>
+      <li id="r30"><span class="rn">30</span>Pietschnig, J., Voracek, M., &amp; Formann, A. K. (2010). Mozart effect–Shmozart effect: A meta-analysis. <i>Intelligence</i>, 38(3), 314–323. <a href="https://doi.org/10.1016/j.intell.2010.03.001">doi:10.1016/j.intell.2010.03.001</a></li>
+      <li id="r31"><span class="rn">31</span>Oberleiter, S., &amp; Pietschnig, J. (2023). Unfounded authority, underpowered studies, and non-transparent reporting perpetuate the Mozart effect myth: A multiverse meta-analysis. <i>Scientific Reports</i>, 13, 3175. <a href="https://doi.org/10.1038/s41598-023-30206-w">doi:10.1038/s41598-023-30206-w</a></li>
+      <li id="r32"><span class="rn">32</span>Rossi, C., Oasi, O., &amp; Colombo, B. (2024). Personality characteristics, music-listening, and well-being: A systematic and scoping review. <i>Research in Psychotherapy: Psychopathology, Process and Outcome</i>. <a href="https://doi.org/10.4081/ripppo.2024.742">doi:10.4081/ripppo.2024.742</a></li>
+      <li id="r33"><span class="rn">33</span>World Health Organization. Deafness and hearing loss (fact sheet). <a href="https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss">who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss</a></li>
+    </ol>
+</div>
+</section>
+</main>
+
+<div class="sound-dock" id="soundDock" aria-label="声音控制">
+  <button class="dock-go" id="dockGo" type="button" aria-label="回到声音实验台">
+    <span class="dock-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="dock-txt"><b id="dockTitle">正在播放</b><small id="dockMeta">潮汐 · 72 BPM</small></span>
+  </button>
+  <button class="dock-stop" id="dockStop" type="button" aria-label="关闭声音" title="关闭声音 (Esc)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg><span>停止</span>
+  </button>
+</div>
+
+<footer class="foot">
+  <span>LIGHTBOX · 单文件离线可读 · 无外部脚本与字体</span>
+  <a href="index.html">← 返回全部文章</a>
+</footer>
+
+<script id="favicon-sync">(() => {
+  const LIGHT = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBzaGFwZS1yZW5kZXJpbmc9Imdlb21ldHJpY1ByZWNpc2lvbiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2Y3ZjlmYyIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQuMDAwIDQuMDAwKSBzY2FsZSgxLjAwMDAwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2I1ZDc4IiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgMy41djE3Ii8+PHBhdGggZD0iTTkuMiA3LjJjLTIuNCAxLjQtMi40IDMuNiAwIDVzMi40IDMuNiAwIDUiLz48cGF0aCBkPSJNMTQuOCA3LjJjMi40IDEuNCAyLjQgMy42IDAgNXMtMi40IDMuNiAwIDUiLz48L2c+PC9zdmc+";
+  const DARK = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBzaGFwZS1yZW5kZXJpbmc9Imdlb21ldHJpY1ByZWNpc2lvbiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBlMTQyMCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQuMDAwIDQuMDAwKSBzY2FsZSgxLjAwMDAwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTNhN2UwIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgMy41djE3Ii8+PHBhdGggZD0iTTkuMiA3LjJjLTIuNCAxLjQtMi40IDMuNiAwIDVzMi40IDMuNiAwIDUiLz48cGF0aCBkPSJNMTQuOCA3LjJjMi40IDEuNCAyLjQgMy42IDAgNXMtMi40IDMuNiAwIDUiLz48L2c+PC9zdmc+";
+  const root = document.documentElement;
+  const mq = window.matchMedia ? matchMedia("(prefers-color-scheme: light)") : null;
+  const isLight = () => {
+    const t = root.getAttribute("data-theme") ||
+      (document.body && document.body.getAttribute("data-theme"));
+    if (t === "light") return true;
+    if (t === "dark") return false;
+    return mq ? mq.matches : false;
+  };
+  let last = "";
+  const sync = () => {
+    const href = isLight() ? LIGHT : DARK;
+    if (href === last) return;
+    last = href;
+    const old = document.getElementById("favicon") ||
+      document.querySelector('link[rel="icon"]');
+    if (!old) return;
+    const next = old.cloneNode(false);
+    next.id = "favicon";
+    next.rel = "icon";
+    next.type = "image/svg+xml";
+    next.href = href;
+    old.replaceWith(next);
+  };
+  sync();
+  const obs = new MutationObserver(sync);
+  obs.observe(root, {attributes: true, attributeFilter: ["data-theme", "class"]});
+  if (document.body) obs.observe(document.body, {attributes: true, attributeFilter: ["data-theme", "class"]});
+  if (mq) {
+    if (mq.addEventListener) mq.addEventListener("change", sync);
+    else if (mq.addListener) mq.addListener(sync);
+  }
+  addEventListener("technotes:theme", sync);
+  addEventListener("storage", e => { if (!e.key || e.key === "technotes-theme") sync(); });
+  setTimeout(sync, 300);
+})();</script>
+
+<script>
+/* ============================================================
+   1) 主题切换（沿用全站 technotes-theme）
+   ============================================================ */
+(function(){
+  var root=document.documentElement;
+  var btn=document.getElementById('themeBtn');
+  function isLight(){
+    var m=null; try{m=localStorage.getItem('technotes-theme')}catch(e){}
+    if(m==='light') return true;
+    if(m==='dark') return false;
+    return !!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches);
+  }
+  function sync(){
+    root.classList.toggle('is-light',isLight());
+    if(btn) btn.setAttribute('aria-label',isLight()?'切换到深色主题':'切换到浅色主题');
+  }
+  if(btn) btn.addEventListener('click',function(){
+    var next=isLight()?'dark':'light';
+    try{localStorage.setItem('technotes-theme',next)}catch(e){}
+    root.setAttribute('data-theme',next);
+    sync();
+    try{window.dispatchEvent(new CustomEvent('technotes:theme',{detail:{theme:next}}))}catch(e){}
+  });
+  sync();
+  if(window.matchMedia) window.matchMedia('(prefers-color-scheme: light)').addEventListener('change',function(){
+    var m=null; try{m=localStorage.getItem('technotes-theme')}catch(e){}
+    if(!m||m==='auto') sync();
+  });
+})();
+
+/* ============================================================
+   2) 导航高亮（不抢滚动）
+   ============================================================ */
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.nav a'));
+  var map={};
+  links.forEach(function(a){var id=a.getAttribute('href').slice(1); var el=document.getElementById(id); if(el) map[id]=a;});
+  if(!('IntersectionObserver' in window)||!Object.keys(map).length) return;
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        links.forEach(function(l){l.classList.remove('on')});
+        var a=map[en.target.id]; if(a) a.classList.add('on');
+      }
+    });
+  },{rootMargin:'-30% 0px -60% 0px',threshold:0});
+  Object.keys(map).forEach(function(id){obs.observe(document.getElementById(id))});
+})();
+
+/* ============================================================
+   3) 首屏：流动声波场（随主题切换配色）
+   ============================================================ */
+(function(){
+  var cv=document.getElementById('heroCanvas');
+  if(!cv) return;
+  var ctx=cv.getContext('2d');
+  var W=0,H=0,DPR=1,t=0,light=null,COL=[];
+  var reduced=false;
+  try{reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+  function palette(){
+    light=document.documentElement.classList.contains('is-light');
+    COL=light
+      ? ['#2557d6','#cf452d','#0e7490','#0b6b56']
+      : ['#8fb6ff','#ff9fb2','#7fe3d4','#c4b5ff'];
+  }
+  palette();
+  function resize(){
+    DPR=Math.min(window.devicePixelRatio||1,2);
+    W=cv.clientWidth; H=cv.clientHeight;
+    cv.width=Math.max(1,Math.round(W*DPR)); cv.height=Math.max(1,Math.round(H*DPR));
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+  }
+  function level(){ return (window.__lab&&window.__lab.level)? window.__lab.level():0; }
+  function draw(){
+    if(!W||!H) return;
+    var lit=document.documentElement.classList.contains('is-light');
+    if(lit!==light) palette();
+    ctx.clearRect(0,0,W,H);
+    var lv=level();
+    var N=15;
+    for(var k=0;k<N;k++){
+      var u=k/(N-1);
+      var baseY=H*(0.08+0.84*u);
+      var edge=Math.abs(u-0.5)*2;
+      var amp=H*(0.012+0.046*edge)*(1+lv*2.0);
+      var freq=0.0062+(k%4)*0.0011;
+      var phase=t*(0.42+(k%3)*0.12)*(1+lv*0.9)+k*0.73;
+      var phase2=t*0.27+k*1.31;
+      var col=COL[k%4];
+      var signal=(k===3||k===8||k===12);
+      var alpha=signal?0.78:(0.20+0.30*Math.abs(Math.sin(k*1.7+0.5)));
+      ctx.beginPath();
+      for(var x=-8;x<=W+8;x+=7){
+        var s=Math.min(1,Math.max(0,x/W));
+        var env=0.16+0.84*(s*s*(3-2*s));
+        var y=baseY+Math.sin(x*freq+phase)*amp*env+Math.sin(x*freq*2.3+phase2)*amp*0.34*env;
+        if(x===-8) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      }
+      ctx.strokeStyle=col; ctx.lineWidth=signal?2.6:(1.2+u*0.8);
+      ctx.globalAlpha=alpha; ctx.lineJoin='round'; ctx.lineCap='round'; ctx.stroke();
+      if(signal){
+        var dx=W*(0.60+0.13*Math.sin(k+t*0.22));
+        var ds=dx/W; var denv=0.16+0.84*(ds*ds*(3-2*ds));
+        var dy=baseY+Math.sin(dx*freq+phase)*amp*denv+Math.sin(dx*freq*2.3+phase2)*amp*0.34*denv;
+        ctx.beginPath(); ctx.arc(dx,dy,3.2,0,Math.PI*2);
+        ctx.fillStyle=col; ctx.globalAlpha=0.95; ctx.fill();
+      }
+    }
+    ctx.globalAlpha=1;
+  }
+  var raf=null;
+  function loop(){
+    t+=reduced?0:0.016;
+    draw();
+    raf=reduced?null:requestAnimationFrame(loop);
+  }
+  function start(){
+    resize();
+    if(reduced){ draw(); return; }
+    if(!raf) raf=requestAnimationFrame(loop);
+  }
+  window.addEventListener('resize',function(){ resize(); if(reduced) draw(); });
+  window.addEventListener('technotes:theme',function(){ palette(); if(reduced) draw(); });
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();
+
+/* ----- 实验台引擎与画布在下方注入 ----- */
+(function(){
+  var btn=document.getElementById('labPlay');
+  var canvas=document.getElementById('labCanvas');
+  if(!btn||!canvas) return;
+  var c2=canvas.getContext('2d');
+  var badge=document.getElementById('labBadge');
+  var hint=document.getElementById('labHint');
+  var hudChord=document.getElementById('hudChord');
+  var hudBpm=document.getElementById('hudBpm');
+  var hudScale=document.getElementById('hudScale');
+  var fScale=document.getElementById('fScale');
+  var fBpm=document.getElementById('fBpm');
+  var fBright=document.getElementById('fBright');
+  var fRhythm=document.getElementById('fRhythm');
+  var fReverb=document.getElementById('fReverb');
+  var fMotif=document.getElementById('fMotif');
+  var fPad=document.getElementById('fPad');
+  var fBells=document.getElementById('fBells');
+  var fAir=document.getElementById('fAir');
+  var oBpm=document.getElementById('oBpm');
+  var oBright=document.getElementById('oBright');
+  var oRhythm=document.getElementById('oRhythm');
+  var oReverb=document.getElementById('oReverb');
+  var presets=[].slice.call(document.querySelectorAll('.preset'));
+  var dock=document.getElementById('soundDock');
+  var dockTitle=document.getElementById('dockTitle');
+  var dockMeta=document.getElementById('dockMeta');
+  var dockStop=document.getElementById('dockStop');
+  var dockGo=document.getElementById('dockGo');
+  var PRESET_LABELS={calm:'安抚',lift:'振作',hold:'陪伴',vent:'宣泄'};
+
+  var AC=window.AudioContext||window.webkitAudioContext;
+  var actx=null, N=null, playing=false, chordIdx=0, stepTimer=null, stepIdx=0;
+  var notes=[];
+
+  var state={preset:'calm',scale:'major',bpm:72,brightness:1200,rhythm:45,reverb:60,motif:'tide',pad:true,bells:true,air:true};
+  var PRESETS={
+    calm:{scale:'major',bpm:72,brightness:1200,rhythm:45,reverb:60,motif:'tide',pad:true,bells:true,air:true},
+    lift:{scale:'major',bpm:118,brightness:2600,rhythm:78,reverb:42,motif:'arc',pad:true,bells:true,air:false},
+    hold:{scale:'pentatonic',bpm:64,brightness:900,rhythm:30,reverb:82,motif:'tide',pad:true,bells:true,air:true},
+    vent:{scale:'minor',bpm:132,brightness:1900,rhythm:88,reverb:35,motif:'drift',pad:true,bells:true,air:false}
+  };
+  var ROOT=261.63;
+  var SCALES={
+    major:{label:'大调',notes:[0,2,4,5,7,9,11],chords:[[0,4,7,11],[-3,0,4,7],[5,9,12,16],[7,11,14,17]],labels:['Cmaj7','Am7','Fmaj7','G7']},
+    minor:{label:'小调',notes:[0,2,3,5,7,8,10],chords:[[0,3,7,10],[-3,0,4,7],[3,7,10,14],[5,8,12,15]],labels:['Cm7','Am7','Ebmaj7','Fm7']},
+    pentatonic:{label:'五声',notes:[0,2,4,7,9],chords:[[0,4,7,14],[-5,2,7,14],[0,4,7,11],[5,9,12,16]],labels:['Cadd9','Gsus4','Cmaj7','Fmaj7']},
+    dorian:{label:'多利亚',notes:[0,2,3,5,7,9,10],chords:[[0,3,7,10],[2,5,9,12],[-2,2,5,9],[3,7,10,14]],labels:['Cm7','Dm7','Bbmaj7','Ebmaj7']}
+  };
+  /* 每小节 16 个八分音符；每项为 [音级, 八度, 1=骨架音 / 0=装饰音]。
+     音级按当前调式取音，所以换调式、换和弦都不会跑调；骨架音必响，装饰音按“钟声密度”概率出现。 */
+  var MOTIFS={
+    tide:{label:'潮汐',steps:[
+      [0,1,1],null,null,null,null,null,[4,1,1],null,
+      [2,1,0],null,null,null,[4,1,1],null,[2,1,0],null
+    ]},
+    arc:{label:'晨光',steps:[
+      [0,1,1],null,[2,1,1],null,[4,1,1],null,[2,1,0],null,
+      [5,1,1],null,[4,1,0],null,[2,1,1],null,[1,1,0],null
+    ]},
+    drift:{label:'星屑',steps:[
+      null,[4,1,1],null,[2,1,0],null,null,[0,1,1],null,
+      null,[4,1,1],null,[5,1,0],null,null,[2,1,1],null
+    ]}
+  };
+
+  function makeImpulse(seconds,decay){
+    var rate=actx.sampleRate, len=Math.max(1,Math.floor(rate*seconds));
+    var buf=actx.createBuffer(2,len,rate);
+    for(var ch=0;ch<2;ch++){
+      var d=buf.getChannelData(ch);
+      for(var i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,decay);
+    }
+    return buf;
+  }
+
+  function init(){
+    if(actx||!AC) return;
+    actx=new AC();
+    var master=actx.createGain(); master.gain.value=0.58;
+    var analyser=actx.createAnalyser(); analyser.fftSize=1024; analyser.smoothingTimeConstant=0.82;
+    var lowpass=actx.createBiquadFilter(); lowpass.type='lowpass'; lowpass.frequency.value=state.brightness; lowpass.Q.value=0.6;
+    var padBus=actx.createGain(); padBus.gain.value=0.9;
+    var bellBus=actx.createGain(); bellBus.gain.value=0.9;
+    var bassBus=actx.createGain(); bassBus.gain.value=1;
+    padBus.connect(lowpass); bellBus.connect(lowpass); bassBus.connect(lowpass);
+    lowpass.connect(master); master.connect(analyser); analyser.connect(actx.destination);
+
+    var conv=actx.createConvolver(); conv.buffer=makeImpulse(2.8,2.4);
+    var wet=actx.createGain(); wet.gain.value=state.reverb/100;
+    conv.connect(wet); wet.connect(master);
+    var padSend=actx.createGain(); padSend.gain.value=0.35; padBus.connect(padSend); padSend.connect(conv);
+    var bellSend=actx.createGain(); bellSend.gain.value=0.75; bellBus.connect(bellSend); bellSend.connect(conv);
+
+    var delay=actx.createDelay(1.0); delay.delayTime.value=0.36;
+    var fb=actx.createGain(); fb.gain.value=0.32;
+    var dWet=actx.createGain(); dWet.gain.value=0.24;
+    bellBus.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(dWet); dWet.connect(master);
+
+    var nb=actx.createBuffer(1,Math.max(1,Math.floor(actx.sampleRate*2)),actx.sampleRate);
+    var nd=nb.getChannelData(0);
+    for(var i=0;i<nd.length;i++) nd[i]=Math.random()*2-1;
+    var airSrc=actx.createBufferSource(); airSrc.buffer=nb; airSrc.loop=true;
+    var airBp=actx.createBiquadFilter(); airBp.type='bandpass'; airBp.frequency.value=520; airBp.Q.value=0.6;
+    var airGain=actx.createGain(); airGain.gain.value=0;
+    airSrc.connect(airBp); airBp.connect(airGain); airGain.connect(lowpass); airGain.connect(conv); airSrc.start();
+
+    N={master:master,analyser:analyser,lowpass:lowpass,padBus:padBus,bellBus:bellBus,bassBus:bassBus,
+       conv:conv,wet:wet,padSend:padSend,bellSend:bellSend,delay:delay,airGain:airGain,airBp:airBp,airSrc:airSrc,
+       fd:new Uint8Array(analyser.frequencyBinCount),td:new Uint8Array(analyser.fftSize),padVoices:[]};
+  }
+
+  function stopVoices(fade){
+    if(!actx||!N||!N.padVoices) return;
+    var t=actx.currentTime, fs=fade||0.35;
+    N.padVoices.forEach(function(v){
+      try{v.g.gain.cancelScheduledValues(t);v.g.gain.setTargetAtTime(0,t,fs/3);}catch(e){}
+      v.oscs.forEach(function(o){try{o.stop(t+fs*2.4);}catch(e){}});
+    });
+    N.padVoices=[];
+  }
+
+  function playChord(){
+    if(!actx||!N||!playing) return;
+    var sc=SCALES[state.scale]||SCALES.major;
+    var chord=sc.chords[chordIdx%sc.chords.length];
+    var label=sc.labels[chordIdx%sc.labels.length];
+    var t=actx.currentTime, beat=60/state.bpm, dur=Math.max(2.4,beat*8);
+
+    if(state.pad){
+      var g=actx.createGain();
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.085,t+Math.min(1.3,dur*0.3));
+      g.gain.setValueAtTime(0.085,t+Math.max(1.4,dur-0.8));
+      g.gain.exponentialRampToValueAtTime(0.0001,t+dur+1.4);
+      g.connect(N.padBus);
+      var oscs=[];
+      for(var i=0;i<Math.min(4,chord.length);i++){
+        var o=actx.createOscillator();
+        o.type=(i===0)?'triangle':'sawtooth';
+        o.frequency.value=(ROOT/2)*Math.pow(2,chord[i]/12);
+        o.detune.value=(i-1.5)*4;
+        var og=actx.createGain(); og.gain.value=(i===0)?0.55:0.22;
+        o.connect(og); og.connect(g); o.start(t); o.stop(t+dur+1.8);
+        oscs.push(o);
+      }
+      N.padVoices.push({g:g,oscs:oscs,end:t+dur+1.4});
+
+      var o2=actx.createOscillator(); o2.type='sine';
+      o2.frequency.value=(ROOT/4)*Math.pow(2,chord[0]/12);
+      var og2=actx.createGain();
+      og2.gain.setValueAtTime(0.0001,t);
+      og2.gain.exponentialRampToValueAtTime(0.13,t+0.35);
+      og2.gain.setValueAtTime(0.13,t+Math.max(0.8,dur-0.6));
+      og2.gain.exponentialRampToValueAtTime(0.0001,t+dur+1.0);
+      o2.connect(og2); og2.connect(N.bassBus); o2.start(t); o2.stop(t+dur+1.2);
+      N.padVoices.push({g:og2,oscs:[o2],end:t+dur+1.0});
+    }
+    N.padVoices=N.padVoices.filter(function(v){return v.end>t-6;});
+    if(hudChord) hudChord.textContent=label;
+    updateDock();
+  }
+
+  function playBell(freq){
+    if(!actx||!N) return;
+    var t=actx.currentTime;
+    var o=actx.createOscillator(); o.type='triangle'; o.frequency.value=freq;
+    var o2=actx.createOscillator(); o2.type='sine'; o2.frequency.value=freq*2.004;
+    var g=actx.createGain();
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(0.065,t+0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+1.5);
+    var g2=actx.createGain(); g2.gain.value=0.25; o2.connect(g2); g2.connect(g);
+    o.connect(g); g.connect(N.bellBus);
+    o.start(t); o2.start(t); o.stop(t+1.7); o2.stop(t+1.7);
+    notes.push({x:Math.random(),hue:Math.random(),born:performance.now()});
+  }
+
+  function motifFreq(deg,oct){
+    var sc=SCALES[state.scale]||SCALES.major, len=sc.notes.length;
+    var wrap=Math.floor(deg/len), idx=((deg%len)+len)%len;
+    var semi=sc.notes[idx]+12*((oct||0)+wrap);
+    return ROOT*Math.pow(2,semi/12);
+  }
+
+  /* 单一八分音符时钟：既推进和弦（每 16 步换一次），也推进旋律型，保证旋律与和弦严格同步。 */
+  function tick(){
+    if(!playing) return;
+    if(stepIdx>0 && stepIdx%16===0){
+      chordIdx++;
+      playChord();
+    }
+    var slot=stepIdx%16;
+    if(state.bells&&state.motif&&state.motif!=='none'){
+      if(state.motif==='random'){
+        var p=0.10+state.rhythm/100*0.72;
+        if(Math.random()<p){
+          var sc=SCALES[state.scale]||SCALES.major;
+          var semi=sc.notes[Math.floor(Math.random()*sc.notes.length)]+(Math.random()<0.35?24:12);
+          playBell(ROOT*Math.pow(2,semi/12));
+        }
+      } else {
+        var m=MOTIFS[state.motif];
+        var entry=m?m.steps[slot]:null;
+        if(entry&&(entry[2]!==0 || Math.random()<state.rhythm/100)){
+          playBell(motifFreq(entry[0],entry[1]));
+        }
+      }
+    }
+    stepIdx++;
+  }
+
+  function startScheduler(){
+    if(stepTimer) clearInterval(stepTimer);
+    stepTimer=null;
+    if(!playing) return;
+    stepTimer=setInterval(tick,Math.round(60000/state.bpm/2));
+  }
+
+  function applyParams(){
+    if(!actx||!N) return;
+    var t=actx.currentTime;
+    try{
+      N.lowpass.frequency.setTargetAtTime(state.brightness,t,0.06);
+      N.wet.gain.setTargetAtTime(state.reverb/100*0.95,t,0.12);
+      N.airGain.gain.setTargetAtTime(state.air?0.035:0,t,0.25);
+    }catch(e){}
+  }
+
+  function start(){
+    if(!AC){ showError('当前浏览器不支持 Web Audio，实验台无法发声。'); return; }
+    try{ init(); }catch(e){ showError('音频引擎初始化失败：'+(e&&e.message?e.message:e)); return; }
+    if(actx.state==='suspended'){ try{actx.resume();}catch(e){} }
+    playing=true;
+    var t=actx.currentTime;
+    N.master.gain.cancelScheduledValues(t);
+    N.master.gain.setValueAtTime(0.58,t);
+    applyParams();
+    chordIdx=0; stepIdx=0;
+    playChord();
+    startScheduler();
+    syncUI();
+  }
+
+  function stop(){
+    playing=false;
+    if(stepTimer) clearInterval(stepTimer);
+    stepTimer=null;
+    if(actx&&N){
+      var t=actx.currentTime;
+      try{N.master.gain.cancelScheduledValues(t);N.master.gain.setTargetAtTime(0,t,0.08);}catch(e){}
+      stopVoices(0.35);
+    }
+    syncUI();
+    drawnIdle=false;
+  }
+
+  function toggle(){ if(playing) stop(); else start(); }
+
+  function showError(msg){
+    if(hint) hint.innerHTML='<b>无法播放</b> · '+msg;
+    if(badge) badge.classList.remove('live');
+  }
+
+  function fillRange(input){
+    var min=+input.min,max=+input.max,v=+input.value;
+    var p=max>min?((v-min)/(max-min)*100):0;
+    input.style.setProperty('--p',p.toFixed(1)+'%');
+  }
+
+  function updateOutputs(){
+    if(oBpm) oBpm.textContent=state.bpm+' BPM';
+    if(oBright) oBright.textContent=state.brightness+' Hz';
+    if(oRhythm) oRhythm.textContent=state.rhythm+'%';
+    if(oReverb) oReverb.textContent=state.reverb+'%';
+    if(hudBpm) hudBpm.textContent=state.bpm+' BPM';
+    var sc=SCALES[state.scale]||SCALES.major;
+    if(hudScale) hudScale.textContent=sc.label+' · 低通 '+state.brightness+' Hz';
+    [fBpm,fBright,fRhythm,fReverb].forEach(function(el){ if(el) fillRange(el); });
+    updateDock();
+  }
+
+  function syncControls(){
+    if(fScale) fScale.value=state.scale;
+    if(fBpm) fBpm.value=state.bpm;
+    if(fBright) fBright.value=state.brightness;
+    if(fRhythm) fRhythm.value=state.rhythm;
+    if(fReverb) fReverb.value=state.reverb;
+    if(fMotif) fMotif.value=state.motif;
+    if(fPad) fPad.checked=!!state.pad;
+    if(fBells) fBells.checked=!!state.bells;
+    if(fAir) fAir.checked=!!state.air;
+    updateOutputs();
+  }
+
+  function syncPresetUI(){
+    presets.forEach(function(b){
+      var on=b.getAttribute('data-p')===state.preset;
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+  }
+
+  function syncUI(){
+    btn.classList.toggle('playing',playing);
+    btn.setAttribute('aria-pressed',playing?'true':'false');
+    btn.setAttribute('aria-label',playing?'暂停实验台':'播放实验台');
+    if(badge){
+      badge.classList.toggle('live',playing);
+      badge.innerHTML='<i></i>'+(playing?'PLAYING · 本地合成':'LIVE · 本地合成');
+    }
+    if(hint) hint.innerHTML=playing
+      ? '<b>正在播放</b> · 拖动参数或切换预设，变化即时可听。'
+      : '<b>点击播放</b>，再拖动右侧参数；所有改变即时可听。';
+    updateDock();
+  }
+
+  function updateDock(){
+    if(!dock) return;
+    dock.classList.toggle('on',playing);
+    if(!playing) return;
+    if(dockTitle){
+      dockTitle.textContent=(state.preset&&PRESET_LABELS[state.preset]?PRESET_LABELS[state.preset]:'自定义')+' · 正在播放';
+    }
+    if(dockMeta){
+      var ml=state.motif==='none'?'只听和声':(state.motif==='random'?'即兴':(MOTIFS[state.motif]?MOTIFS[state.motif].label:''));
+      var ch=hudChord?hudChord.textContent:'';
+      dockMeta.textContent=ml+' · '+state.bpm+' BPM'+(ch?' · '+ch:'');
+    }
+  }
+
+  function setPreset(name){
+    var p=PRESETS[name]; if(!p) return;
+    state.preset=name;
+    state.scale=p.scale; state.bpm=p.bpm; state.brightness=p.brightness;
+    state.rhythm=p.rhythm; state.reverb=p.reverb; state.motif=p.motif;
+    state.pad=p.pad; state.bells=p.bells; state.air=p.air;
+    syncControls(); syncPresetUI();
+    if(playing&&actx){
+      applyParams();
+      chordIdx=0; stepIdx=0;
+      playChord();
+      startScheduler();
+    } else {
+      start();
+    }
+  }
+
+  /* ---------- 事件绑定 ---------- */
+  btn.addEventListener('click',toggle);
+
+  if(dockStop) dockStop.addEventListener('click',function(){ stop(); });
+  if(dockGo) dockGo.addEventListener('click',function(){
+    var el=document.getElementById('lab');
+    if(!el) return;
+    var red=false;
+    try{red=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+    el.scrollIntoView({behavior:red?'auto':'smooth',block:'start'});
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape'&&e.key!=='Esc') return;
+    if(e.target&&/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+    if(playing) stop();
+  });
+
+  presets.forEach(function(b){
+    b.addEventListener('click',function(){ setPreset(b.getAttribute('data-p')); });
+  });
+
+  if(fScale) fScale.addEventListener('change',function(){
+    state.scale=fScale.value; state.preset=null; syncPresetUI();
+    if(playing&&actx){ chordIdx=0; stepIdx=0; playChord(); startScheduler(); }
+    updateOutputs();
+  });
+
+  if(fMotif) fMotif.addEventListener('change',function(){
+    state.motif=fMotif.value; state.preset=null; syncPresetUI();
+    stepIdx=0;
+    updateOutputs();
+  });
+
+  function bindRange(el,key,after){
+    if(!el) return;
+    el.addEventListener('input',function(){
+      state[key]=+el.value; state.preset=null; syncPresetUI();
+      updateOutputs();
+      if(after) after();
+    });
+  }
+  bindRange(fBpm,'bpm',function(){
+    if(playing&&actx){ startScheduler(); }
+  });
+  bindRange(fBright,'brightness',function(){ if(playing) applyParams(); });
+  bindRange(fRhythm,'rhythm');
+  bindRange(fReverb,'reverb',function(){ if(playing) applyParams(); });
+
+  function bindToggle(el,key,after){
+    if(!el) return;
+    el.addEventListener('change',function(){
+      state[key]=el.checked; state.preset=null; syncPresetUI();
+      if(after) after();
+    });
+  }
+  bindToggle(fPad,'pad',function(){
+    if(playing&&actx){
+      if(state.pad){ playChord(); }
+      else stopVoices(0.4);
+    }
+  });
+  bindToggle(fBells,'bells');
+  bindToggle(fAir,'air',function(){ if(playing) applyParams(); });
+
+  /* ---------- 画布 ---------- */
+  var cw=0,ch=0,dpr=1,tLab=0,drawnIdle=false,visible=true;
+  var reduced=false;
+  try{reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+  var palLight=null, PAL=null;
+  function buildPal(){
+    palLight=document.documentElement.classList.contains('is-light');
+    PAL=palLight
+      ? {wave:['#cf452d','#2557d6','#0b6b56'],bars:['#0e7490','#2557d6','#cf452d'],grid:'rgba(20,23,37,.08)',idle:'rgba(37,87,214,.6)',text:'#5f667d'}
+      : {wave:['#8fb6ff','#ff9fb2','#7fe3d4'],bars:['#7fe3d4','#8fb6ff','#ff9fb2'],grid:'rgba(200,220,255,.07)',idle:'rgba(143,182,255,.55)',text:'#8c9bb8'};
+  }
+  buildPal();
+
+  function sizeCanvas(){
+    var r=canvas.getBoundingClientRect();
+    cw=Math.max(1,Math.round(r.width)); ch=Math.max(1,Math.round(r.height));
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    canvas.width=Math.round(cw*dpr); canvas.height=Math.round(ch*dpr);
+    c2.setTransform(dpr,0,0,dpr,0,0);
+    drawnIdle=false;
+  }
+
+  function drawGrid(){
+    c2.save();
+    c2.strokeStyle=PAL.grid; c2.lineWidth=1;
+    for(var gy=1;gy<4;gy++){
+      var y=ch*gy/4; c2.beginPath(); c2.moveTo(0,y); c2.lineTo(cw,y); c2.stroke();
+    }
+    c2.restore();
+  }
+
+  function drawLab(){
+    if(!cw||!ch) return;
+    c2.clearRect(0,0,cw,ch);
+    drawGrid();
+    if(playing&&N&&N.analyser){
+      var td=N.td, fd=N.fd;
+      N.analyser.getByteTimeDomainData(td);
+      var mid=ch*0.36, amp=ch*0.25;
+      var cols=PAL.wave;
+      for(var s=0;s<3;s++){
+        c2.beginPath();
+        for(var i=0;i<td.length;i+=2){
+          var x=i/td.length*cw;
+          var v=(td[i]-128)/128;
+          var y=mid+v*amp*(1+s*0.22)*1.35+(s-1)*ch*0.018;
+          if(i===0) c2.moveTo(x,y); else c2.lineTo(x,y);
+        }
+        c2.strokeStyle=cols[s]; c2.globalAlpha=s===0?0.95:0.42;
+        c2.lineWidth=s===0?2.4:1.4; c2.lineJoin='round'; c2.stroke();
+      }
+      c2.globalAlpha=1;
+      N.analyser.getByteFrequencyData(fd);
+      var bars=52, bw=cw/bars, base=ch-92, maxH=ch*0.30;
+      for(var b=0;b<bars;b++){
+        var idx=Math.floor(Math.pow(b/bars,1.35)*(fd.length*0.30));
+        var val=fd[idx]/255;
+        var bh=Math.max(2,val*maxH);
+        c2.fillStyle=PAL.bars[b%3];
+        c2.globalAlpha=0.26+val*0.64;
+        c2.fillRect(b*bw+bw*0.24,base-bh,bw*0.52,bh);
+      }
+      c2.globalAlpha=1;
+    } else {
+      var mid2=ch*0.5;
+      c2.beginPath();
+      for(var x2=0;x2<=cw;x2+=6){
+        var y2=mid2+Math.sin(x2*0.022+tLab*1.1)*Math.sin(tLab*0.35+x2*0.004)*11;
+        if(x2===0) c2.moveTo(x2,y2); else c2.lineTo(x2,y2);
+      }
+      c2.strokeStyle=PAL.idle; c2.lineWidth=1.8; c2.stroke();
+      c2.fillStyle=PAL.text;
+      c2.font='12px '+getComputedStyle(document.body).fontFamily;
+      c2.fillText('待机中 · 点击播放',18,ch-104);
+    }
+    if(notes.length){
+      var now=performance.now();
+      notes=notes.filter(function(n){return now-n.born<2200;});
+      notes.forEach(function(n){
+        var age=(now-n.born)/2200, x=n.x*cw, y=ch-104-age*ch*0.68;
+        c2.globalAlpha=(1-age)*0.85; c2.fillStyle=PAL.bars[Math.floor(n.hue*3)%3];
+        c2.beginPath(); c2.arc(x,y,2.4+age*2.2,0,Math.PI*2); c2.fill();
+      });
+      c2.globalAlpha=1;
+    }
+  }
+
+  var rafId=null;
+  function loop(){
+    tLab+=0.016;
+    if((document.documentElement.classList.contains('is-light'))!==palLight) buildPal();
+    if(visible){
+      if(!reduced || playing || !drawnIdle){
+        drawLab();
+        drawnIdle=!playing;
+      }
+    }
+    rafId=requestAnimationFrame(loop);
+  }
+
+  function level(){
+    if(!playing||!N||!N.analyser) return 0;
+    N.analyser.getByteTimeDomainData(N.td);
+    var sum=0,cnt=0;
+    for(var i=0;i<N.td.length;i+=8){var v=(N.td[i]-128)/128;sum+=v*v;cnt++;}
+    return Math.min(1,Math.sqrt(sum/Math.max(1,cnt))*3.2);
+  }
+
+  window.__lab={
+    state:state,
+    isPlaying:function(){return playing;},
+    level:level,
+    contextState:function(){return actx?actx.state:'none';},
+    step:function(){return stepIdx;},
+    notesCount:function(){return notes.length;},
+    analyserLevel:function(){
+      if(!N||!N.analyser) return 0;
+      N.analyser.getByteFrequencyData(N.fd);
+      var s=0; for(var i=0;i<N.fd.length;i++) s+=N.fd[i];
+      return s/N.fd.length;
+    }
+  };
+
+  if('ResizeObserver' in window){
+    new ResizeObserver(function(){ sizeCanvas(); drawnIdle=false; drawLab(); }).observe(canvas);
+  } else {
+    window.addEventListener('resize',function(){ sizeCanvas(); drawnIdle=false; drawLab(); });
+  }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ visible=es[0].isIntersecting; },{rootMargin:'120px'}).observe(canvas);
+  }
+
+  syncControls();
+  syncPresetUI();
+  syncUI();
+  sizeCanvas();
+  drawnIdle=false;
+  rafId=requestAnimationFrame(loop);
+})();
+
+</script>
+</body>
+</html>
