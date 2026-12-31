@@ -25,6 +25,7 @@
 ├── weather-lab.html                            # 天气实验室
 ├── lheure-bleue.html                           # 闻见黄昏：娇兰蓝调时光
 ├── music-personality.html                      # 镜子与工具：音乐如何映照、又如何调节我们
+├── coffee-class.html                           # 一堂咖啡课：从种子到杯子（幻灯片）
 ├── README.md
 ├── LICENSE
 ├── .gitignore
@@ -34,7 +35,7 @@
 文件之间全部使用相对链接。放在仓库根目录即可被 GitHub Pages 直接托管；项目页
 `https://miyoungliu.github.io/lightbox/` 下路径依然正确。
 
-`.gitignore` 采用白名单：只放行首页、上面 13 篇文章和仓库元文件，其他本地稿件、
+`.gitignore` 采用白名单：只放行首页、上面 14 篇文章和仓库元文件，其他本地稿件、
 工具链与资料默认不进仓库。新增文章时需要把文件名加入白名单。
 
 ## 阅读路径
@@ -60,6 +61,7 @@
 5. [天气实验室](weather-lab.html)：七种天象、二十四小时日光与一个会躲雨的行人。
 6. [闻见黄昏：娇兰蓝调时光](lheure-bleue.html)：一朵生成的蓝花、一段蓝调时刻，与一瓶1912年的香水。
 7. [镜子与工具：音乐如何映照、又如何调节我们](music-personality.html)：六章拆开一条推断链与五道断层，配一台可亲手演奏的声音合成实验台，以及疼痛、焦虑、睡眠等结局的证据分层表。
+8. [一堂咖啡课：从种子到杯子](coffee-class.html)：14 页全屏幻灯片，五堂课覆盖产地、处理、烘焙、萃取与品鉴，内嵌八张现场摄影与四个可拖动交互（金杯萃取图、手冲配方尺、风味轮、咖啡因计数器）。
 
 ## 站点约定
 
@@ -96,7 +98,7 @@ git remote add origin https://github.com/MiyoungLiu/lightbox.git
 git push -u origin main
 ```
 
-`git status --short` 应只出现 18 个发布文件：`index.html`、13 篇文章、
+`git status --short` 应只出现 19 个发布文件：`index.html`、14 篇文章、
 `README.md`、`LICENSE`、`.gitignore` 与 `.nojekyll`。不要使用 `git add -f`
 把本地工作目录强行加入仓库，也不要把整个目录打 zip 上传。提交身份用仓库级配置与
 GitHub noreply 地址，不改全局 git 配置；remote 使用 SSH 或凭据管理器，不要把
